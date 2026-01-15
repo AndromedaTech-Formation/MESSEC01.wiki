@@ -110,7 +110,7 @@ Tous les TP sont **documentés étape par étape** et associés à des environne
 📦 Accès aux environnements de test (VM, images, guides d’installation) :
 
 🔗 **Google Drive – Machines virtuelles & Labs**  
-👉 *(Lien à fournir par le formateur)*
+👉 *[Cliquez ici pour accéder aux ressources en ligne](https://drive.google.com/drive/folders/1M8YX85ozTqmqt4E4lqovFs2GMm4wmtuK?usp=sharing)*
 
 ---
 
@@ -118,7 +118,7 @@ Tous les TP sont **documentés étape par étape** et associés à des environne
 📑 Supports de cours, fichiers de configuration, scripts, captures réseau, notes utiles :
 
 🔗 **Google Drive – Ressources & documents**  
-👉 *(Lien à fournir par le formateur)*
+👉 *[Cliquez ici pour accéder aux ressources en ligne](https://drive.google.com/drive/folders/1M8YX85ozTqmqt4E4lqovFs2GMm4wmtuK?usp=sharing)*
 
 ---
 
