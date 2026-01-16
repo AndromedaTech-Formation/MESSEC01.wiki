@@ -1,5 +1,3 @@
-# Chapitre 3 : Les e-mails et leurs en-têtes  
-
 
 ## 🧩 De quoi est composé un email ?  
 
