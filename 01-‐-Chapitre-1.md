@@ -66,10 +66,45 @@ POP3 est généralement le protocole pour les clients de messagerie de bureau -
 
 
 ## IMAP  
+IMAP signifie **Internet Message Access Protocol**. Ce protocole a été inventé au milieu des années 1980 et est dédié à l'accès aux emails depuis un serveur de messagerie. 
+
+C'est le protocole le plus utilisé par les clients de messagerie sur mobile car il offre plusieurs avantages :
+
+- Les e-mails sont stockés sur le serveur, ce qui permet d'accéder aux messages depuis plusieurs appareils.
+- IMAP est un protocole bidirectionnel (plus lent) et synchronise les messages entre le serveur et les appareils.
+- IMAP permet aux utilisateurs d'organiser (créer, supprimer, renommer, marquer) les mails dans leur boîte aux lettres sur le serveur.
+
+Néanmoins, ce protocole a aussi des inconvénients :
+
+- IMAP nécessite plus de bande passante et de stockage sur le serveur.
+- IMAP peut être plus lent que POP3, surtout avec de grandes boîtes aux lettres.
+- IMAP nécessite des mesures de sécurité plus strictes pour protéger les données stockées sur le serveur.
+
+D'un point de vue sécurité, les utilisateurs qui ont besoin d'accéder à leurs e-mails depuis plusieurs appareils favoriseraient IMAP. Cependant, les copies de messages stockées sur le serveur posent de plus grands risques de sécurité.
+
+IMAP est généralement le protocole pour les clients de messagerie sur mobile.
 
 ![IMAP](https://i.ibb.co/hFLByy5T/How-IMAP-works-1024x410-8775f553.png)
 
 ## SMTP  
+
+SMTP signifie **Simple Mail Transfer Protocol**. Ce protocole a été inventé au milieu des années 1980 et est dédié à l'envoi des emails depuis un serveur de messagerie. 
+
+C'est le protocole le plus utilisé pour l'envoi des emails car il offre plusieurs avantages :
+
+- SMTP est un protocole simple et efficace pour l'envoi des messages.
+- SMTP est un protocole asynchrone, ce qui signifie qu'il n'attend pas de confirmation de réception pour envoyer le message suivant.
+- SMTP est un protocole standardisé, ce qui facilite l'interopérabilité entre différents serveurs de messagerie.
+
+Néanmoins, ce protocole a aussi des inconvénients :
+
+- SMTP ne permet pas de recevoir des messages, il est uniquement dédié à l'envoi.
+- SMTP ne fournit pas de confirmation de livraison, ce qui peut rendre difficile le suivi des messages envoyés.
+- SMTP peut être utilisé pour envoyer des spams ou des e-mails non sollicités, ce qui nécessite des mesures de sécurité supplémentaires.
+
+D'un point de vue sécurité, SMTP nécessite des mesures de sécurité strictes pour protéger contre les spams et les e-mails non sollicités. Les utilisateurs doivent veiller à ne pas divulguer leurs informations de connexion SMTP pour éviter les accès non autorisés.
+
+SMTP est généralement le protocole pour l'envoi des emails.
 
 ![SMTP](https://i.ibb.co/F41wxSWB/How-SMTP-wotks-with-POP3-1024x41.png)
 
