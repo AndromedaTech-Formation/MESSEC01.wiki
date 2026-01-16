@@ -1,4 +1,3 @@
-# Chapitre 1 : Les fondamentaux de la messagerie électronique  
 
 ## Le service de messagerie électronique  
 Un service de messagerie électronique est une plateforme qui permet aux utilisateurs de transmettre et de recevoir des messages écrits et des documents via Internet. Ces services intègrent des technologies de bureautique et de messagerie informatisée pour transmettre des messages de manière plus efficace. Ils simplifient le processus d'envoi et de réception des messages, rendant les échanges rapides, fiables et accessibles partout dans le monde.   
