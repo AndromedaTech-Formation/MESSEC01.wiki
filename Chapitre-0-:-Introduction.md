@@ -1,6 +1,6 @@
-### MESSEC01 : Messagerie sécurisée et contrôle d'accès
+# MESSEC01 : Messagerie sécurisée et contrôle d'accès
 
-# Introduction
+## Introduction
 
 À l’ère du numérique, les messageries instantanées sont devenues le **pivot de nos communications quotidiennes**. Que ce soit pour échanger avec des proches, collaborer professionnellement, gérer des données sensibles (santé, finances, administration) ou militer pour des causes, nous dépendons de ces outils **sans toujours mesurer les risques** qu’ils comportent. Pourtant, derrière leur apparente simplicité se cache une réalité complexe : **nos messages, photos, documents et même nos métadonnées (qui parle à qui, quand, où) sont des cibles de choix** pour les cybercriminels, les entreprises avides de données, ou même les États.
 
