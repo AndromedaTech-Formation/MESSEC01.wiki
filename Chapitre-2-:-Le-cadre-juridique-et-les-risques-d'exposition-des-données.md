@@ -1,5 +1,3 @@
-# Chapitre 2 : Le cadre juridique et les risques d'exposition des données
-
 Une messagerie sécurisée utilise des protocoles de **[chiffrement de bout en bout (E2EE)](https://fr.wikipedia.org/wiki/Chiffrement_de_bout_en_bout)** pour garantir que :  
 
 - **Seuls l’expéditeur et le destinataire** peuvent lire les messages (_même le fournisseur du service n’y a pas accès_).  
