@@ -12,7 +12,7 @@ _Exemples de risques évités_ :
 
 Les messageries sécurisées aident à respecter des cadres juridiques stricts, sous peine de sanctions ([amendes pouvant atteindre **4% du chiffre d’affaires mondial** pour le RGPD](https://www.cnil.fr/fr/definition/sanction))  
 
-## Réglementations clés  
+## 📕 Réglementations clés  
 
 - **[RGPD](https://www.cnil.fr/fr/reglement-europeen-protection-donnees) (UE, 2018)** :  
     - Obligation de **protéger les données personnelles** des citoyens européens, même pour les entreprises hors UE traitant leurs données.
@@ -27,7 +27,7 @@ Les messageries sécurisées aident à respecter des cadres juridiques stricts, 
     - **[HIPAA](https://fr.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act) (États-Unis)** : Pour les données de santé.  
     - **[PIPL](https://termly.io/fr/ressources/articles/pipl/) (Chine)** ou **[LGPD](https://www.iubenda.com/fr/help/54762-quest-ce-que-la-lgpd-et-comment-vous-mettre-en-conformite/) (Brésil)** : Réglementations locales similaires au RGPD.  
 
-## Secteurs particulièrement concernés  
+## 🎛️ Secteurs particulièrement concernés  
 
 | Secteur               | Enjeux réglementaires                             | Exemples de messageries adaptées            |
 | --------------------- | ------------------------------------------------- | ------------------------------------------- |
@@ -36,7 +36,7 @@ Les messageries sécurisées aident à respecter des cadres juridiques stricts, 
 | **Éducation**         | Protection des mineurs (RGPD, [loi Avia](https://www.legifrance.gouv.fr/loda/id/LEGISCTA000042033841)           | Session, [Jitsi](https://meet.jit.si/?rCounter=1) (chiffré)                    |
 | **Entreprises**       | Secrets industriels, [conformité B2B](https://services-b2b.fr/legal-et-conformite/droit-du-travail/obligations-legales-employeurs-b2b/)               | Signal (avec politiques d’entreprise), [Wire](https://wire.com/fr/) |
 
-## Avantages opérationnels et réputationnels  
+## ✅ Avantages opérationnels et réputationnels  
 
 - **Réduction des risques juridiques** : Éviter les amendes et les poursuites (ex. : **[50 millions d’euros** d’amende pour Google en 2019 sous le RGPD](https://www.lexbase.fr/article-juridique/49460661-breveslacnilinfligeunesanctionrecordde50millionsdeurosalencontredegoogle)).  
 - **Confiance des clients/partenaires** : Une entreprise certifiée ISO 27001 ou utilisant des outils sécurisés renforce sa crédibilité.  
@@ -44,7 +44,7 @@ Les messageries sécurisées aident à respecter des cadres juridiques stricts, 
 
 ---
 
-## Limites et bonnes pratiques  
+## 🚨 Limites et bonnes pratiques  
 
 - **Pas de solution "100% sécurisée"** : Le facteur humain (phishing, mots de passe faibles) reste un risque.  
 - **Choix du fournisseur** :  
@@ -54,7 +54,7 @@ Les messageries sécurisées aident à respecter des cadres juridiques stricts, 
 
 ---
 
-## Comparatif rapide de messageries sécurisées  
+## 🎞️ Comparatif rapide de messageries sécurisées  
 
 |Outil|Chiffrement E2EE|Juridiction|Points forts|Limites|
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ Les messageries sécurisées aident à respecter des cadres juridiques stricts, 
 
 ---
 
-## **Conclusion**  
+## 👋 **Conclusion**  
 
 Une messagerie sécurisée est **indispensable** pour :  
 
