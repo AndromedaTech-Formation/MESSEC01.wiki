@@ -1,3 +1,5 @@
+![banner](https://i.ibb.co/DPgFW2mD/banner2.png)
+
 # MESSEC01 : Messagerie sécurisée et contrôle d'accès
 
 ## Introduction
