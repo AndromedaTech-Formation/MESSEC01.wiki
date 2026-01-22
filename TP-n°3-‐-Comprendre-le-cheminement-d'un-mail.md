@@ -1,6 +1,6 @@
 ![banner](https://i.ibb.co/LD9L4Dwz/Pasted-image-20251215142034.png)
 
-# Exercice n°3 : Comprendre le cheminement d'un mail
+# 🖥️ Exercice n°3 : Comprendre le cheminement d'un mail
 
 *****
 
