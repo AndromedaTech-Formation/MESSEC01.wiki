@@ -1,6 +1,6 @@
-![banner](https://i.ibb.co/LD9L4Dwz/Pasted-image-20251215142034.png)
+![banner](https://i.ibb.co/DPgFW2mD/banner2.png)
 
-# Exercice n°2 : Comprendre l'intérêt de sécuriser en usurpant un domaine de messagerie
+# 🖥️ Exercice n°2 : Comprendre l'intérêt de sécuriser en usurpant un domaine de messagerie
 
 *****
 
