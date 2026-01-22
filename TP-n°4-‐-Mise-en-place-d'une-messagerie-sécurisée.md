@@ -1,8 +1,8 @@
-![banner](https://i.ibb.co/LD9L4Dwz/Pasted-image-20251215142034.png)
+![banner](https://i.ibb.co/DPgFW2mD/banner2.png)
 
 # 🖥️ Exercice n°4 : mise en place d'un serveur de messagerie
 
-![maintp4](https://i.ibb.co/50hfDzZ/superviseur-advise.png)
+![maintp4](https://i.ibb.co/WpF6Qgt8/superviseur-advise2.jpg)
 
 
 ### 🎯 Objectifs
@@ -21,7 +21,7 @@ Les caractéristiques de votre machine sont les suivantes :
 Mode Promiscuité (pour les deux interfaces) : **Allow VMs**  
 * **2 cœurs virtuels, 2go de RAM**  
 * **Important** : au moment de l'importation, **décochez Importer les disques durs comme VDI** pour éviter des ralentissements aléatoires de votre VM.  
-Vous pouvez la télécharger directement en cliquant sur ce lien : [LAB Stagiaire](https://drive.google.com/drive/folders/1XY10D0UC9Kj9tB1wwJqrjn1FC4PbYqa2?usp=sharing)
+Vous pouvez la télécharger directement en cliquant sur ce lien : [LAB Stagiaire](https://drive.google.com/drive/folders/1M8YX85ozTqmqt4E4lqovFs2GMm4wmtuK?usp=sharing)
  
 
 Cette version dispose déjà des fichiers préconfigurés, et des addons invités de VirtualBox  
@@ -49,7 +49,7 @@ Le protocole **IMAP**, quant-à lui est utilisé pour synchroniser les e-mails
 **Pour plus de facilité, considérez que toutes les commandes qui suivront seront à exécuter avec les droits root**
 
 ### 📚 Phases de déploiement de votre serveur :
-![phasestp4](https://i.ibb.co/1fvFwKp0/Menu-TP4.png)
+![phasestp4](https://i.ibb.co/KcvyfMxg/Menu-TP4.jpg)
 
 
 
@@ -59,7 +59,7 @@ ___
 ___
 
 
-Configurer le réseau pour pouvoir joindre le serveur central de Vault-Tec à l'adresse : http://10.20.30.250  
+Configurer le réseau pour pouvoir joindre le serveur central de Vault-Tec à l'adresse : 10.20.30.250  
 Une modification du fichier **/etc/hosts** sera nécessaire  
 
 La première interface **enp0s3** sera configurée pour joindre le réseau de Vault-Tec : **10.20.30.X/24** (_**X** correspond au numéro de votre abri_)  
