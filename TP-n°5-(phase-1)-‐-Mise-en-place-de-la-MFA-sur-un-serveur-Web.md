@@ -27,17 +27,17 @@ Il va installer Docker automatiquement, avec des containers contenant un WordPre
 
 Une fois que le script sera arrivé au bout de ses actions, vous pourrez ouvrir votre navigateur pour vous rendre sur votre site à configurer (un message vous signalera que l'installation est terminée)  
 
-Configurez alors votre site  
-- Choisissez la langue "Français"  
-- Choisissez un titre  
-- Choisissez un identifiant  
-- Configurez un mot de passe (vous pouvez le générer mais prenez garde à bien le conserver)  
-- Mettez un email fictif ou mettez celui de votre superviseur  
-Installer WordPress  
+**🪛 Configurez alors votre site :**  
+- Choisissez la langue **"Français"**  
+- Choisissez un **titre**  
+- Choisissez un **identifiant**  
+- Configurez un **mot de passe** (vous pouvez le générer mais prenez garde à bien le conserver)  
+- Mettez le **mail de votre superviseur**  
+**Installer WordPress**  
 
 Une fois l'installation terminée, connectez vous sur le [panneau d'administration](http://localhost:1337/wp-admin).  
 
-Nous allons configurer la MFA via un plugin dédié, nommé _Really Simple Security_  
+🔧 Nous allons configurer la MFA via un plugin dédié, nommé _Really Simple Security_  
 - Rendez-vous dans le menu **Extensions**  
 - Choisissez le plugin _Really Simple Security_ et cliquez sur **Activer**  
 - Dans la popup qui s'ouvre vous proposant d'activer la détection SSL, cliquez sur **Cancel**  
