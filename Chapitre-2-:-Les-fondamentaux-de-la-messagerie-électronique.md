@@ -1,5 +1,5 @@
 
-## Le service de messagerie électronique  
+## 📬 Le service de messagerie électronique  
 Un service de messagerie électronique est une plateforme qui permet aux utilisateurs de transmettre et de recevoir des messages écrits et des documents via Internet. Ces services intègrent des technologies de bureautique et de messagerie informatisée pour transmettre des messages de manière plus efficace. Ils simplifient le processus d'envoi et de réception des messages, rendant les échanges rapides, fiables et accessibles partout dans le monde.   
 
 On distingue deux éléments principaux : Un **serveur** de messagerie et un **client** de messagerie  
@@ -24,7 +24,7 @@ Un serveur de messagerie électronique implémente généralement des fonctionna
 
 
 
-## Qu’est-ce qu’un protocole de messagerie ?  
+## ⛓️ Qu’est-ce qu’un protocole de messagerie ?  
 
 Depuis la création de l’email dans les années 1970, on peut dire que l’email a connu une évolution significative.
 Les protocoles de messagerie représentent les règles et directives de base que les serveurs et les clients de messagerie utilisent pour envoyer, recevoir et stocker des e-mails. Si les protocoles ne sont pas correctement configurés et mis en œuvre, les messages ne parviendront pas à être envoyés ni reçus. Le processus échouera à chaque fois.  
@@ -45,7 +45,7 @@ SMTP, IMAP, et POP sont les **trois piliers fondamentaux du fonctionnement des e
 Comprendre leurs différences vous permet de choisir la configuration la plus adaptée à vos besoins en matière de messagerie. Vous pouvez alors préférer une gestion centralisée sur un serveur, ou opter pour un accès simplifié sur un seul dispositif.  
 
 
-## POP3
+## 📧 POP3
 POP signifie **[Post Office Protocol](https://fr.wikipedia.org/wiki/Post_Office_Protocol)**. Ce protocole a été inventé au milieu des années 1980 et est dédié au rapatriement des emails depuis un serveur de messagerie. Et le trois dans cette abréviation représente la version.  
 C'est le protocole le plus utilisé par les clients de messagerie car il offre plusieurs avantages :  
 - Les e-mails sont téléchargés sur votre ordinateur et sont accessibles même hors ligne. Une fois téléchargé, il est supprimé du serveur, libérant de l'espace de stockage sur le serveur de messagerie.  
@@ -64,7 +64,7 @@ D'un point de vue sécurité, les utilisateurs qui ont un contrôle renforcé su
 POP3 est généralement le protocole pour les clients de messagerie de bureau -   
 
 
-## IMAP  
+## 📩 IMAP  
 IMAP signifie **Internet Message Access Protocol**. Ce protocole a été inventé au milieu des années 1980 et est dédié à l'accès aux emails depuis un serveur de messagerie. 
 
 C'est le protocole le plus utilisé par les clients de messagerie sur mobile car il offre plusieurs avantages :
@@ -85,7 +85,7 @@ IMAP est généralement le protocole pour les clients de messagerie sur mobile.
 
 ![IMAP](https://i.ibb.co/hFLByy5T/How-IMAP-works-1024x410-8775f553.png)
 
-## SMTP  
+## 📤 SMTP  
 
 SMTP signifie **Simple Mail Transfer Protocol**. Ce protocole a été inventé au milieu des années 1980 et est dédié à l'envoi des emails depuis un serveur de messagerie. 
 
@@ -108,8 +108,8 @@ SMTP est généralement le protocole pour l'envoi des emails.
 ![SMTP](https://i.ibb.co/F41wxSWB/How-SMTP-wotks-with-POP3-1024x41.png)
 
 
-# Les e-mails  
-## Les en-têtes  
+# 📩 Les e-mails  
+## 🧠 Les en-têtes  
 
 
 L’en-tête, ou « email header », fait partie des trois principaux éléments que l’on trouve dans un email. Il accompagne le corps, soit le texte principal, ainsi que l’enveloppe, à savoir les informations non visibles pour l’expéditeur et le destinataire, permettant le transfert du message d’un serveur à un autre. L’en-tête pour sa part, contient des informations sur l’expéditeur du message, sur le destinataire, et sur l’acheminement du courrier électronique (_serveurs, FAI, etc._). Ces informations sont essentielles pour la délivrabilité de l’email.  
@@ -122,7 +122,7 @@ En revanche, l’en-tête contient également une partie non visible **contenant
 
 ![Header](https://i.ibb.co/cX7vvvwJ/example-full-email-header-324774.png)
 
-## Comment accéder à l’ensemble des éléments de l’en-tête ?  
+## 📑 Comment accéder à l’ensemble des éléments de l’en-tête ?  
 
 Ces informations plus techniques, non visibles, sont disponibles et peuvent tout à fait s’afficher si vous le souhaitez. Le principe est à peu près le même sur les différents serveurs de messagerie. Voici comment faire pour les principaux :  
 
@@ -138,7 +138,7 @@ Dans votre boîte de réception, ouvrez le message concerné, cliquez sur les tr
 **Apple Mail**  
 Dans votre boîte de réception, ouvrez le message concerné, cliquez sur « Présentation » dans le menu du haut, sélectionnez « Message », puis « Tous les en-têtes ».  
 
-## Les différentes parties de l’en-tête d’email  
+## 🗒️ Les différentes parties de l’en-tête d’email  
 
 Les parties principales et celles qui sont directement visibles sont le nom d’expéditeur (« De » ou « From »), le ou les destinataires (« À » ou « To ») de l’email, ainsi que la date d’envoi.  
 Viennent ensuite les éléments plus techniques que vous irez chercher comme décrit ci-dessus :  
@@ -170,7 +170,7 @@ Il est ainsi possible de :
 ---
 
 💻 **Exercice n°1**  
-🔗 Lien vers l'exercice 1 : Analyse des en-têtes de mails
+🔗 Lien vers l'exercice 1 : [Analyse des en-têtes de mails](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B01-:-Analyse-des-en%E2%80%90t%C3%AAtes-de-mails)
 
 ---
 
@@ -178,22 +178,22 @@ Il est ainsi possible de :
 Pour résumer, les en-têtes permettent surtout de :
 
 - **Vérifier un e-mail suspect**  
-  Si vous recevez un message qui ressemble à un spam ou à un phishing, vous pouvez vérifier l’en-tête pour savoir s’il est légitime. La recherche de l’adresse de l’expéditeur, de son domaine, de son adresse IP et d’autres informations peut vous aider à savoir s’il s’agit d’un message authentique ou d’une tentative de phishing.
+  Si vous recevez un message qui ressemble à un spam ou à un phishing, vous pouvez vérifier l’en-tête pour savoir s’il est légitime. La recherche de l’adresse de l’expéditeur, de son domaine, de son adresse IP et d’autres informations peut vous aider à savoir s’il s’agit d’un message authentique ou d’une tentative de phishing.  
 
 - **Rechercher une falsification d’e-mail**  
-  Si vous craignez qu’une personne intercepte vos messages ou accède à votre compte, vérifier les en-têtes d’e-mail peut vous aider à en savoir plus. En vérifiant la source du message et chacun des serveurs de messagerie par lesquels il est passé, vous pouvez retracer toute interception ou tout accès non autorisé.
+  Si vous craignez qu’une personne intercepte vos messages ou accède à votre compte, vérifier les en-têtes d’e-mail peut vous aider à en savoir plus. En vérifiant la source du message et chacun des serveurs de messagerie par lesquels il est passé, vous pouvez retracer toute interception ou tout accès non autorisé.  
 
 - **Identifier les problèmes de distribution d’un e-mail**  
-  Si vous rencontrez des problèmes pour envoyer ou recevoir des messages, vérifier les en-têtes peut vous aider à en trouver la cause. Par exemple, les en-têtes peuvent contenir des messages d’erreur ou indiquer que les filtres anti-spam ont rejeté un message que vous avez envoyé.
+  Si vous rencontrez des problèmes pour envoyer ou recevoir des messages, vérifier les en-têtes peut vous aider à en trouver la cause. Par exemple, les en-têtes peuvent contenir des messages d’erreur ou indiquer que les filtres anti-spam ont rejeté un message que vous avez envoyé.  
 
 
 
 🧠 **Peut-on falsifier les en-têtes d’e-mail ?**  
-Il n’est pas possible de falsifier entièrement un en-tête, mais il est possible de falsifier des champs précis de l’en-tête. Les hackers peuvent utiliser un serveur SMTP pour modifier de nombreux champs d’en-tête, notamment **From**, **Reply-To** ou **Return-Path**, pour faire passer un message frauduleux pour un message provenant d’un expéditeur légitime.
+Il n’est pas possible de falsifier entièrement un en-tête, mais il est possible de falsifier des champs précis de l’en-tête. Les hackers peuvent utiliser un serveur SMTP pour modifier de nombreux champs d’en-tête, notamment **From**, **Reply-To** ou **Return-Path**, pour faire passer un message frauduleux pour un message provenant d’un expéditeur légitime.  
 
 ---
 
 💻 **Exercice n°2**  
-🔗 Lien vers l'exercice 2 : Falsification des en-têtes de mails
+🔗 Lien vers l'exercice 2 : [Falsification des en-têtes de mails](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B02-%E2%80%90-Comprendre-l'int%C3%A9r%C3%AAt-de-s%C3%A9curiser-en-usurpant-un-domaine-de-messagerie)
 
 ---
