@@ -37,7 +37,7 @@ Le protocole **IMAP**, quant-à lui est utilisé pour synchroniser les e-mails
 
 **Suivez la procédure Vault-Tec pour mettre en place votre serveur :**  
 
-### 💫 Identifiants du LAB**  
+### 💫 Identifiants du LAB  
 
 | Login | Password | Observations                    |
 | ----- | -------- | ------------------------------- |
@@ -1132,7 +1132,7 @@ nom_de_domaine.  IN  TXT  "v=spf1 [mécanismes] [modificateurs]"
 **Notre politique :**
 Nous souhaitons recevoir les e-mails provenant de d'autres entités (d'autres abris), et permettre une livraison des mails même considérés comme suspects.  
 
-### **Composants principaux :**
+**Composants principaux :**
 
 **v=spf1** _(obligatoire)_
 Indique qu'il s'agit d'une version SPF (toujours spf1).  
