@@ -1,10 +1,8 @@
-![banner](https://i.ibb.co/LD9L4Dwz/Pasted-image-20251215142034.png)
+![banner](https://i.ibb.co/tMvJ1rBZ/banner.png)
 
-# 🛡️ MESSEC01 : Mise en œuvre et sécurisation d’une messagerie
+# 📬 Messagerie sécurisée et contrôle d'accès   
 
 Bienvenue sur le **Wiki de la formation**  
-**Mise en œuvre et sécurisation d’une messagerie électronique** ✉️🔐
-
 Ce Wiki est votre **fil conducteur tout au long de la formation**.  
 Il vous accompagnera **chapitre par chapitre**, aussi bien pour les parties théoriques que pour les **travaux pratiques (TP)** et les **laboratoires techniques**.
 
