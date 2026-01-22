@@ -32,57 +32,78 @@ Il vous accompagnera **chapitre par chapitre**, aussi bien pour les parties thé
 
 ## 📚 Parcours de formation
 
-### 🧩 Chapitre 1 – Introduction à la messagerie
+### 🧩 Chapitre 1 – Introduction
 - Enjeux et usages de la messagerie
 - Architecture générale
 - Messagerie électronique vs instantanée
 
-➡️ 📄 *Accéder au chapitre*
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-1-:-Introduction)*
 
 ---
 
-### 🌐 Chapitre 2 – Protocoles de messagerie
-- SMTP, POP3, IMAP
+### 🌐 Chapitre 2 – Les fondamentaux
+- Protocoles de messagerie historique : SMTP, POP3, IMAP
 - DNS et messagerie (MX, TXT, PTR)
 - Notions XMPP / Matrix
 
-➡️ 📄 *Accéder au chapitre*
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-2-:-Les-fondamentaux-de-la-messagerie-%C3%A9lectronique)*
 
 ---
 
-### 🔍 Chapitre 3 – Analyse des e-mails
+### 🔍 Chapitre 3 – Analyse des e-mails et de leurs en-têtes
 - Structure d’un e-mail (RFC, MIME)
 - Analyse d’en-têtes
+- Cheminement d'un mail
+- Les champs d'en-tête
 - Détection des fraudes et usurpations
+- Outils d'aide à l'analyse
 
-➡️ 📄 *Accéder au chapitre*
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-3-:-Les-e%E2%80%90mails-et-leurs-en%E2%80%90t%C3%AAtes)*
 
 ---
 
-### 🔐 Chapitre 4 – Sécurisation de la messagerie
+### 🔐 Chapitre 4 – Le cadre juridique et les risques d'exposition des données
+- Réglementations clés
+- Secteurs concernés par une réglementation plus stricte
+- Avantages opérationnels et réputationnels
+- Limites et bonnes pratiques
+- Comparatif des messageries
+
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-4-:-Le-cadre-juridique-et-les-risques-d'exposition-des-donn%C3%A9es)*
+
+---
+
+### 🛠️ Chapitre 5 – SPF, DKIM et DMARC : les protocoles de nouvelle génération
+- Principes de fonctionnement
+- Les enregistrements DNS dédiés
+- Les champs particuliers
+- Configuration et validation des signatures
+- Mise en œuvre
+
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-5-:-Les-protocoles-de-nouvelle-g%C3%A9n%C3%A9ration-(SPF,-DKIM,-DMARC))*
+
+---
+
+### 🧱 Chapitre 6 – Le chiffrement de bout-en-bout (E2EE)
 - Authentification et contrôle d’accès
 - TLS et chiffrement
+- Les protocoles de messagerie instantanée 
 - MFA et gestion des identités
 
-➡️ 📄 *Accéder au chapitre*
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-6-:-Le-chiffrement-de-bout%E2%80%90en%E2%80%90bout-(E2EE))*
 
 ---
 
-### 🛠️ Chapitre 5 – SPF, DKIM et DMARC
-- Principes de fonctionnement
-- Configuration et validation
-- Analyse des résultats
+### 🧱 Chapitre 7 – La gestion des droits d'accès
 
-➡️ 📄 *Accéder au chapitre*
-
----
-
-### 🧱 Chapitre 6 – Défense en profondeur
-- Confidentialité, intégrité, non-répudiation
+- Confidentialité, intégrité et non-répudiation
 - Traçabilité et journalisation
 - Bonnes pratiques de sécurité
+- Les exigences des normes : ISO/IEC 27001:2022, Règlement eIDAS
+- L'approche holistique et concept de défense en profondeur
 
-➡️ 📄 *Accéder au chapitre*
+
+➡️ 📄 *[Accéder au chapitre](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/Chapitre-7-:-La-gestion-des-droits-d'acc%C3%A8s)*
 
 ---
 
