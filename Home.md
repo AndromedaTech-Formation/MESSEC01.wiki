@@ -28,6 +28,7 @@ Il vous accompagnera **chapitre par chapitre**, aussi bien pour les parties thé
 
 👉 Les TP sont conçus pour être **réalisés de manière progressive** afin d’atteindre un **niveau d’autonomie** en fin de formation.
 
+Accédez dès maintenant à la formation sur >> [Google Docs](https://docs.google.com/presentation/d/1ADBrpYZX8iPYsgzkmAXNAbEUIm2fB9a66lv4MeCQQgw/edit?usp=sharing)   
 ---
 
 ## 📚 Parcours de formation
