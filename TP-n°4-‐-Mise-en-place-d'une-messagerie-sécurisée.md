@@ -945,10 +945,10 @@ superviseur:{ARGON2ID}$argon2id$v=19$m=65536,t=3,p=1$4IPe7Nj3kTZJ54f5sKnc0Q$1rIs
 
 Vous remarquerez les `::::::` après le mot de passe chiffré. Ces champs sont optionnels, mais voici ce que chacun représente et comment les utiliser :   
 
-* **username** : le nom d’utilisateur — dans cet exemple, `john`.  
+* **username** : le nom d’utilisateur — dans cet exemple, `superviseur`.  
 * **{ARGON2ID}$argon2id** : le hachage du mot de passe généré avec la commande `doveadm pw`.  
 * **UID:GID** : (optionnel) les identifiants utilisateur et groupe Unix. Comme nous utilisons un système de messagerie virtuelle, nous pouvons définir `7200:7200`.  
-* **home** : (optionnel) le chemin vers la boîte mail de l’utilisateur, par exemple `/mails/std.rocks/john`.  
+* **home** : (optionnel) le chemin vers la boîte mail de l’utilisateur, par exemple `/mails/abriXX.tech/superviseur`.  
 * **shell** : (optionnel) définit le shell de l’utilisateur, si nécessaire.  
 * **extra_fields** : (optionnel) permet d’ajouter des paramètres supplémentaires, tels que des quotas. Exemple : `userdb_mail=maildir:/mails/%d/%n, userdb_quota_rule=*:storage=5G`.  
 
