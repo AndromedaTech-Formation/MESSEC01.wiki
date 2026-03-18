@@ -101,7 +101,7 @@ Et finalement, **démarrez les conteneurs** :
 | Votre serveur Synapse | Element (Web) |
 |--------|-------------|
 | http://localhost:8008 (ou http://abriXX.tech:8008)| http://localhost:8080 (ou http://abriXX.tech:8080) |
-| ![alt](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_01.png) | ![alt](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_02.png) | 
+| ![alt](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_01.png) _[Agrandir](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_01.png)_| ![alt](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_02.png) _[Agrandir](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_02.png)_| 
 
 
 
@@ -125,6 +125,7 @@ Vous pouvez automatiser la création de votre utilisateur en paramétrant direct
 * **Donnez des accès à plusieurs de vos camarades en créant autant de comptes que nécessaire**  
 * **Créez un salon de discussion public ou privé**  
 * **Testez les fonctionnalités de votre serveur**  
+* **[BONUS] Autoriser les inscriptions libres sur votre serveur** en suivant la procédure [dans les annexes](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B06--%E2%80%90-Installation-d'un-serveur-Matrix-avec-Synapse-et-Element#r%C3%A9solution-de-probl%C3%A8mes)  
 
 
 
@@ -132,7 +133,7 @@ Vous pouvez automatiser la création de votre utilisateur en paramétrant direct
 
 Pour stopper Docker, utilisez la commande suivante : `docker compose down`  
 Vous pouvez relancer les containers en réexécutant le script `up.sh` 
-D'autres commandes Docker sont disponibles plus bas
+D'autres commandes Docker [sont disponibles plus bas](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B06--%E2%80%90-Installation-d'un-serveur-Matrix-avec-Synapse-et-Element#-commandes-docker)
 
 ### 🚨Résolution de problèmes
 
@@ -206,8 +207,8 @@ Pour vérifier que les commandes sont bien présentes dans le homeserver.yaml du
 Le conteneur doit être redémarré : `docker restart matrix-synapse`  
 Vérifiez les logs pour vous assurer qu'il n'y a pas de problème : `docker logs -f matrix-synapse`    
 
-Désormais, n'importe quel utilisateur peut s'inscrire sur votre serveur et intégrer ou créer un salon de discussion    
-(Lors d'une nouvelle inscription, il faut un mot de passe robuste (1 chiffre, Une lettre, Une majuscule, un caractère spécial)  
+Désormais, n'importe quel utilisateur peut s'inscrire sur votre serveur et intégrer ou créer un salon de discussion      
+_Lors d'une nouvelle inscription, il faut un mot de passe robuste (1 chiffre, Une lettre, Une majuscule, un caractère spécial)_   
 
 ![alt](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP6/matrix_05.png)  
 
