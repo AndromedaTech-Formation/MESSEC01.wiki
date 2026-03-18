@@ -98,7 +98,7 @@ Le protocole **SMTP**, conçu à l’origine dans les années 1980 (RFC 821), a
 Cette vulnérabilité persiste car de nombreux serveurs SMTP maintiennent une compatibilité avec des **clients ou relais obsolètes** qui ne supportent pas TLS. Bien que des solutions comme **MTA-STS** (RFC 8461) ou **DANE** (RFC 7672) permettent d’imposer le chiffrement, leur adoption reste partielle, laissant une grande partie du trafic SMTP mondial vulnérable aux attaques par downgrade. Ce compromis entre **interopérabilité** et **sécurité** illustre les défis posés par l’héritage technique d’Internet.
 
 
-### EHLO et STARTTLS
+### 🔑 EHLO et STARTTLS
 
 **EHLO** (_Extended Hello_) est utilisée par un **client SMTP** (par exemple, un serveur de messagerie ou un logiciel comme Outlook) pour **s’identifier auprès d’un serveur SMTP** et **négocier les fonctionnalités supportées** avant l’envoi d’un e-mail.
 Contrairement à HELO (qui se limite à une simple présentation), EHLO permet au serveur de **lister ses extensions** (comme STARTTLS, AUTH, ou SIZE), ce qui rend la communication plus flexible et sécurisée.
@@ -172,7 +172,7 @@ Pour aller plus loin, vous pouvez consulter [Wikipédia](https://fr.wikipedia.or
 
 ---
 
-### Fonctionnement de Swaks
+### 🔧 Fonctionnement de Swaks
 
 
 Swaks (Swiss Army Knife for SMTP) est un outil en ligne de commande conçu pour tester et interagir avec les serveurs SMTP. Il est particulièrement utile pour :
@@ -203,7 +203,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 
 
-#### **1. Options de base (Connexion SMTP)**
+**1. Options de base (Connexion SMTP)**
 | Option | Description |
 |--------|-------------|
 | `-s, --server <host[:port]>` | Serveur SMTP cible (ex: `smtp.example.com:587`) |
@@ -218,7 +218,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **2. Options de sécurité (SSL/TLS)**
+**2. Options de sécurité (SSL/TLS)**
 | Option | Description |
 |--------|-------------|
 | `-tlsc, --tls-on-connect` | Utilise SSL/TLS dès la connexion (port `465`) |
@@ -232,7 +232,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **3. Options de contenu (Email)**
+**3. Options de contenu (Email)**
 | Option | Description |
 |--------|-------------|
 | `-d, --data <file>` | Fichier contenant le corps de l'email (remplace `-m`) |
@@ -248,7 +248,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **4. Options de test et débogage**
+**4. Options de test et débogage**
 | Option | Description |
 |--------|-------------|
 | `-n, --dry-run` | Simulation (ne envoie pas l'email) |
@@ -266,7 +266,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **5. Options avancées (Comportement SMTP)**
+**5. Options avancées (Comportement SMTP)**
 | Option | Description |
 |--------|-------------|
 | `-q, --quit` | Quitte après la transaction SMTP (sans envoyer `QUIT`) |
@@ -286,7 +286,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **6. Options de sortie et logs**
+**6. Options de sortie et logs**
 | Option | Description |
 |--------|-------------|
 | `-o, --output <file>` | Enregistre la sortie dans un fichier |
@@ -301,7 +301,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **7. Options de proxy et relais**
+**7. Options de proxy et relais**
 | Option | Description |
 |--------|-------------|
 | `--proxy <host[:port]>` | Utilise un proxy SOCKS (ex: `socks5://proxy.example.com:1080`) |
@@ -311,7 +311,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **8. Options de personnalisation**
+**8. Options de personnalisation**
 | Option | Description |
 |--------|-------------|
 | `--domain <domain>` | Domaine pour les en-têtes (par défaut : domaine de l'expéditeur) |
@@ -323,7 +323,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **9. Options de test spécifiques**
+**9. Options de test spécifiques**
 | Option | Description |
 |--------|-------------|
 | `--test-connect` | Teste uniquement la connexion SMTP |
@@ -336,7 +336,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **10. Options diverses**
+**10. Options diverses**
 | Option | Description |
 |--------|-------------|
 | `-h, --help` | Affiche l'aide |
@@ -351,7 +351,7 @@ Bref, vous l'aurez compris, un véritable _couteau Suisse_, d'où son nom !
 
 ---
 
-#### **Exemples d'utilisation**  
+**Exemples d'utilisation**  
 **Envoi basique**  
 ```
 swaks --to user@example.com --from test@example.com --server smtp.example.com
