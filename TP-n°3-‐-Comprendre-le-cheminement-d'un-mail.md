@@ -16,6 +16,11 @@ Analyser des en-têtes de mail complexes et déterminer le cheminement d'un mail
 🛡️ **Objectif de défense :** Vérifier si des sécurités ont été mises en œuvre lors du transfert du mail et déterminer leur efficacité.  
 ⚔️ **Objectif d'attaque :** Repérer les éléments d'intérêt qui permettrait à un attaquant d'obtenir des informations sur l'architecture réseau  
 
+### ✅ Validation des résultats  
+**Cet exercice est soumis à la validation de vos résultats.**  
+Vous devez renseigner vos réponses dans un formulaire dédié accessible [ici](https://docs.google.com/forms/d/e/1FAIpQLScjSSLrjqnpuw43_ZiKS2OZRht42O18Kd7cNNzo7p4Zl_M1MQ/viewform)  
+
+
 ### 📚 Enoncé
 
 ```
@@ -84,22 +89,16 @@ Content-Type: multipart/related;
 
 ```
 
-PS : Il s'agit d'un véritable en-tête d'email. Seules les adresses et les domaines ont été modifiés.
 
 ### ❓ Questions ouvertes
 
-*  **Qui est l'expéditeur de ce mail et où travaille t-il ?**  
-
-*  **Indiquez le ou les destinataires de ce mail, ainsi que le ou les domaines associés**  
-
-*  **Quels protocoles ont été utilisés pour faire circuler ce message ?**  
-
-*  **Par combien de serveur le mail a transité ?** **Quel est le dernier serveur sur lequel le message est stocké ?**  
-
-*  **Quel éditeur et quelle(s) technologie(s) est/sont utilisée(s) par les MX ?**  
-
-*  **A l'aide d'Internet, trouvez à quoi correspond le contenu de la ligne suivante (chaque élément est à décomposer) :**
-
+* **Qui est l'expéditeur de ce mail et où travaille t-il ?**
+* **Indiquez le ou les destinataires de ce mail, ainsi que le ou les domaines associés**
+* **Quels protocoles ont été utilisés pour faire circuler ce message ?**
+* **Quelle est la version de TLS utilisée par le serveur de messagerie ? Est-ce la version la plus sécurisée ?**
+* **Par combien de serveur le mail a transité ?** **Quel est le dernier serveur sur lequel le message est stocké ?**
+* **Quel éditeur et quelle(s) technologie(s) est/sont utilisée(s) par les MX ?**
+* **A quoi correspond le contenu de la ligne suivante (chaque élément est à décomposer) :**  
 `x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS2PR07MB9002.eurprd07.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(38070700021)(7053199007)(13003099007)(8096899003)(4013099003)(4053099003);DIR:OUT;SFP:1102`
  
 
