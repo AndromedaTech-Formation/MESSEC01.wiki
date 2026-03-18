@@ -2,7 +2,7 @@
 
 # 🖥️ Exercice n°4 (phase 1) : mise en place d'un serveur de messagerie
 
-![maintp4](https://i.ibb.co/WpF6Qgt8/superviseur-advise2.jpg)
+![maintp4](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP4/superviseur-advise2.jpg)
 
 
 ### 🎯 Objectifs
@@ -49,7 +49,7 @@ Le protocole **IMAP**, quant-à lui est utilisé pour synchroniser les e-mails
 **Pour plus de facilité, considérez que toutes les commandes qui suivront seront à exécuter avec les droits root**
 
 ### 📚 Phases de déploiement de votre serveur :
-![phasestp4](https://i.ibb.co/KcvyfMxg/Menu-TP4.jpg)
+![phasestp4](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP4/Menu-TP4.jpg)
 
 
 
