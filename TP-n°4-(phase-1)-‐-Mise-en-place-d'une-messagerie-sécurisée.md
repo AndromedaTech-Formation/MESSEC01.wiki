@@ -1,6 +1,6 @@
 ![banner](https://i.ibb.co/DPgFW2mD/banner2.png)
 
-# 🖥️ Exercice n°4 : mise en place d'un serveur de messagerie
+# 🖥️ Exercice n°4 (phase 1) : mise en place d'un serveur de messagerie
 
 ![maintp4](https://i.ibb.co/WpF6Qgt8/superviseur-advise2.jpg)
 
@@ -15,7 +15,7 @@ Mettre en place et configurer votre propre serveur de messagerie pour en compren
 Vous partirez d'une machine virtuelle Debian 13.1.0.amd64 fraîchement installée, et installerez un serveur de messagerie Postfix/Dovecot complet afin de pouvoir envoyer et recevoir des emails entre les abris. Le formateur aura pour adresse superviseur@vault-tec.tech sur le serveur **core.vault-tec.tech**  
 
 
-Les caractéristiques de votre machine sont les suivantes :  
+💻 Les caractéristiques de votre machine sont les suivantes :  
 * Disque dur en format **VMDK de 40 Go**  
 * **2** cartes réseau Mode _Accès par pont_ liées à votre carte réseau physique  
 Mode Promiscuité (pour les deux interfaces) : **Allow VMs**  
