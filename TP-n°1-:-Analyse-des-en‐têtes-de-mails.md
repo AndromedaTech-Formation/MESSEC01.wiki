@@ -18,13 +18,17 @@ Comprendre les mécanismes et protocoles mis en œuvre lors d'un transfert de ma
 - Rendez-vous sur le site **Mailinator.com** (https://www.mailinator.com)
    Il s'agit d'un site proposant des boites mail temporaires, sans inscription préalable.
  
- - Créez-vous une adresse temporaire sur mailinator et vérifiez si cette adresse a déjà été utilisée (vous pouvez essayer user@mailinator.com qui existe déjà)  
-Si ce n'est pas le cas, envoyez-vous un e-mail à partir de votre adresse personnelle (ou de toute autre adresse de votre choix, autre que depuis mailinator).
+ - Créez-vous une adresse temporaire sur mailinator en utilisant un pseudo ou une identité aléatoire (_exemple : tartampion@mailinator.com_)  
+- Envoyez vous un e-mail à partir de votre adresse personnelle ou celle de votre université (ou de toute autre adresse de votre choix, autre que depuis mailinator). Vous avez le choix : [Gmail](https://gmail.com/), [ProtonMail](https://account.proton.me/fr/mail), [YahooMail](https://fr.mail.yahoo.com/), [Outlook](https://outlook.live.com/mail/), ...
   
-- Affichez les en-têtes en utilisant les onglets disponibles et analysez les.
+- Affichez les en-têtes en utilisant les onglets disponibles et analysez leur contenu.
  
 
 
+>[!CAUTION]
+> **🥤 Purge automatique**  
+>Mailinator purge automatiquement les mails reçus après une vingtaine de minute...  
+>Pensez à conserver les éléments que vous souhaitez sauvegarder
 
 
 
@@ -35,3 +39,5 @@ Si ce n'est pas le cas, envoyez-vous un e-mail à partir de votre adresse person
 **Quelles informations sur les protocoles pouvez-vous obtenir ?**  
 
 **Ces protocoles sont-ils sécurisés ?**  
+
+**Listez les différents headers que vous rencontrez (_par exemple : X-Pm-content-Encryption, X-Pm-Spamscore, ..._ )**
