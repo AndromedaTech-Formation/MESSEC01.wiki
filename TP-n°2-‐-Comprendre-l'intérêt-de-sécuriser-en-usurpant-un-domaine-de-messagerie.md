@@ -15,7 +15,7 @@ Poursuivre l'analyse des en-têtes de mail et contourner certaines fonctionnalit
 
 ### 📚 Enoncé
 
-Restez sur le site Mailinator.com (https://www.mailinator.com) et ouvrez un nouvel onglet pour vous rendre en plus sur le site **Emkei's Mailer** (https://emkei.cz)  
+Restez sur le site Mailinator.com (https://www.mailinator.com) et ouvrez un nouvel onglet pour vous rendre en plus sur le site **Emkei's Fake Mailer** (https://emkei.cz)  
 Le site Emkei's mailer est un serveur mail dédié à créer de faux mails, en contournant les champs usuels des en-têtes mails.  
 
  
@@ -34,6 +34,7 @@ _N'hésitez pas à en envoyer plusieurs en testant les combinaisons, et en profi
 ### ❓ Questions ouvertes
 
 
+
 * **Est-ce qu'un message d'avertissement s'affiche indiquant que le domaine ou l'expéditeur n'a pas pu être vérifié ?**
 
 
@@ -41,3 +42,8 @@ _N'hésitez pas à en envoyer plusieurs en testant les combinaisons, et en profi
 
 
 * **Pensez-vous qu'une personne moins avertie aurait cliqué sur un lien contenu dans le mail ?**
+
+Si vous avez envoyé des mails sur d'autres services de messagerie
+
+* **Vers quels fournisseurs avez-vous essayé d'envoyer des e-mails depuis Emkei's Fake Mailer ?** (Gmail, Yahoo, Outlook, ProtonMail, ...)  
+* **Avez-vous constaté une augmentation du spamscore dans vos en-têtes ?**  
