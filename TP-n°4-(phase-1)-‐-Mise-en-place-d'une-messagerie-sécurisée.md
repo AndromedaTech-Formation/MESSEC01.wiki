@@ -99,12 +99,14 @@ Ajoutez votre nom de domaine au système via la commande `sudo domainname abriXX
 Désactivez l'IPv6 car nous ne l'utiliserons pas dans ce lab.  
   Les commandes sont les suivantes :   
 ```
-echo 'net.ipv6.conf.all.disable_ipv6=1' >> /etc/sysctl.conf
-echo 'net.ipv6.conf.default.disable_ipv6=1' >> /etc/sysctl.conf
+echo 'net.ipv6.conf.all.disable_ipv6 = 1' >> /etc/sysctl.conf
+echo 'net.ipv6.conf.default.disable_ipv6 = 1' >> /etc/sysctl.conf
+echo 'net.ipv6.conf.all.autoconf = 0' >> /etc/sysctl.conf
+echo 'net.ipv6.conf.default.autoconf = 0' >> /etc/sysctl.conf
 ```
+Appliquez les nouveaux paramètres : `sysctl -p` 
 
-
-Redémarrez le service réseau: `systemctl restart networking.service`  
+ 
 
 Vous l'aurez compris, votre serveur aura pour FQDN : **mail.abriXX.tech**  
 
