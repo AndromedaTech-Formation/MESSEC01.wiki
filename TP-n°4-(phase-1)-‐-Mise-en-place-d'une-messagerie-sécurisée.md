@@ -209,7 +209,7 @@ acl "lan" {
 };
 
 options {
-	//Rpertoire de travail de Bind
+	//Répertoire de travail de Bind
 	directory "/var/cache/bind";
 
 	// Redirecteurs DNS (résolveurs externes)
@@ -322,16 +322,84 @@ Les mises à jour seront autorisées par 10.20.30.250 et la zone pourra égaleme
 
 Quand c'est fait, enregistrez et fermez le fichier.  
 
-Maintenant, vous allez copier le fichier "**db.local**" pour l'utiliser comme base pour votre nouvelle zone :  
-```bash
-sudo cp /etc/bind/db.local /etc/bind/db.abriXX.tech
+Maintenant, nous allons créer notre **fichier de zone**. 
+Un fichier de zone est un fichier de configuration qui définit les enregistrements DNS pour un domaine ou une zone DNS spécifique. Il contient les informations nécessaires pour résoudre les noms de domaine en adresses IP (et inversement), ainsi que d'autres types d'enregistrements DNS.  
+
+**Structure d'un fichier de zone**
+
+Un fichier de zone suit une syntaxe spécifique et contient généralement :
+
+* **Un en-tête (_SOA - Start of Authority_)**, qui définit les paramètres globaux de la zone (serveur primaire, contact, durée de rafraîchissement, etc.).
+```
+Exemple :@   IN  SOA  ns1.example.com. admin.example.com. (
+                2024050101 ; Serial (date + incrément)
+                3600       ; Refresh (1 heure)
+                1800       ; Retry (30 minutes)
+                604800     ; Expire (1 semaine)
+                86400      ; Minimum TTL (1 jour)
+)
+```
+**@** : Représente le nom de la zone (ex: example.com).   
+**IN** : Classe Internet (par défaut).   
+**SOA** : Type d'enregistrement.   
+**ns1.example.com.** : Serveur DNS primaire.    
+**admin.example.com.** : Email de contact (remplace @ par .).    
+_Les valeurs entre parenthèses sont des paramètres de synchronisation._    
+
+
+* **Les enregistrements de ressources (_RR - Resource Records_)** contenant :  
+
+**NS (_Name Server_)** : Serveurs DNS autoritaires pour la zone, _exemple :_ `@   IN  NS  ns1.example.com.`  
+**A (Address)** : Associe un nom d'hôte à une IPv4, _exemple :_ `www IN  A  192.0.2.1`    
+**AAAA** : Associe un nom d'hôte à une IPv6, _exemple :_ `www IN  AAAA  2001:db8::1`    
+**CNAME (_Canonical Name_)** : Alias vers un autre nom, _exemple :_ `blog IN  CNAME  www.example.com.`  
+**MX (_Mail Exchange_)** : Serveurs de messagerie pour le domaine, _exemple :_ `@   IN  MX  10 mail.example.com.`  
+**TXT** : Informations textuelles, utilisées pour déclarer d'autres éléments comme SPF, DKIM ou DMARC, _exemple :_ `@   IN  TXT  "v=spf1 include:_spf.example.com ~all"`  
+**PTR** : Résolution inverse (IP → nom).  
+**SRV** : Services spécifiques (ex: VoIP, XMPP).  
+**SOA** : Déjà vu dans l'en-tête.  
+
+* **Quelques directives optionnelles :**   
+**$ ORIGIN** : Définit le domaine de base (ex: example.com.).   
+**$ TTL** : Durée de vie par défaut des enregistrements (en secondes).   
+
+**Exemple complet d'un fichier de zone**   
+```
+$ORIGIN example.com.
+$TTL 86400
+
+@   IN  SOA  ns1.example.com. admin.example.com. (
+            2024050101 ; Serial
+            3600       ; Refresh
+            1800       ; Retry
+            604800     ; Expire
+            86400      ; Minimum TTL
+)
+
+; Serveurs DNS
+@       IN  NS  ns1.example.com.
+@       IN  NS  ns2.example.com.
+
+; Adresses des serveurs DNS
+ns1     IN  A   192.0.2.1
+ns2     IN  A   192.0.2.2
+
+; Enregistrements pour le domaine
+@       IN  A   192.0.2.10
+www     IN  A   192.0.2.10
+mail    IN  A   192.0.2.20
+
+; Enregistrement MX
+@       IN  MX  10 mail.example.com.
+
+; Alias
+ftp     IN  CNAME www.example.com.
 ```
 
-Nous allons modifier le fichier de zone pour le configurer et **créer nos premiers enregistrements DNS**. Nous verrons **comment créer un enregistrement A**, ainsi qu'un **alias CNAME.**  
 
-Editez le fichier **/etc/bind/db.abriXX.tech**  
+Après toutes ces explications, vous pouvez créer votre fichier de zone pour l'adapter à vos besoins. Il se nommera **db.abriXX.tech** dans **/etc/bind/**.     
 
-Après modifications, voici le fichier de zone "**abriXX.tech**" tel qu'il devrait ressembler sur votre serveur. Il permet de déclarer le serveur local, à savoir **mail**, comme serveur faisant autorité sur la zone. Nous déclarons également un enregistrement A avec l'adresse IP de votre serveur DNS, à savoir "**10.20.30.XXX**".  
+Après modifications, voici le fichier de zone "**abriXX.tech**" tel qu'il devrait ressembler sur votre serveur. Il permet de déclarer le serveur local, à savoir **mail**, comme serveur faisant autorité sur la zone. Nous déclarons également un enregistrement A avec l'adresse IP de votre serveur DNS, à savoir "**10.20.30.XXX**".    
 
 ```bash
 ;
