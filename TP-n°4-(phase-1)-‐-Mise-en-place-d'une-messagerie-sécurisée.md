@@ -330,8 +330,9 @@ Un fichier de zone est un fichier de configuration qui définit les enregistreme
 Un fichier de zone suit une syntaxe spécifique et contient généralement :
 
 * **Un en-tête (_SOA - Start of Authority_)**, qui définit les paramètres globaux de la zone (serveur primaire, contact, durée de rafraîchissement, etc.).
+Exemple :   
 ```
-Exemple :@   IN  SOA  ns1.example.com. admin.example.com. (
+@   IN  SOA  ns1.example.com. admin.example.com. (
                 2024050101 ; Serial (date + incrément)
                 3600       ; Refresh (1 heure)
                 1800       ; Retry (30 minutes)
