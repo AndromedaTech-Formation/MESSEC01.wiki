@@ -20,7 +20,7 @@ Votre lab virtuel est composé de deux machines virtuelles : **core.vault-tec.te
 💻 Les caractéristiques de votre machine sont les suivantes :  
 * Disque dur en format **VMDK de 40 Go**  
 * **2 cœurs virtuels, 2go de RAM**  
-* **Important** : au moment de l'importation, **décochez Importer les disques durs comme VDI** pour éviter des ralentissements aléatoires de votre VM.  
+* **Important** : au moment de l'importation, **décochez Importer les disques durs comme VDI** pour éviter des ralentissements aléatoires de votre VM [(voir ici pour plus de détails).](https://github.com/AndromedaTech-Formation/MESSEC01/blob/main/Ressources/TP4/disques_vdi.png)     
 Vous pouvez la télécharger directement en cliquant sur ce lien : [LAB Stagiaire](https://drive.google.com/drive/folders/1M8YX85ozTqmqt4E4lqovFs2GMm4wmtuK?usp=sharing)
 * **2** cartes réseau : chaque machine virtuelle dispose de deux cartes réseau : **enp0s3** et **enp0s8**      
 * **enp0s3** est dédiée à la liaison directe entre les deux machines virtuelles. Sur VirtualBox, il s'agit de l'**adapter 1**   
