@@ -99,7 +99,7 @@ iface enp0s3 inet static
  address 10.20.30.XX   # REMPLACEZ LE DERNIER OCTET PAR VOTRE NUMERO D'ABRI
  netmask 255.255.255.0
  dns-domain abriXX.tech  # REMPLACEZ BIEN LE NOM ET LES XX PAR VOTRE NUMERO D'ABRI
- dns-nameservers 127.0.0.1
+ dns-nameservers 10.20.30.250 127.0.0.1
 
 # INTERFACE enp0s8 vers RESEAU EXTERNE en DHCP
 auto enp0s8
@@ -133,6 +133,7 @@ Vous l'aurez compris, votre serveur aura pour FQDN : **mail.abriXX.tech**
 >- La commande `hostname -f` doit afficher votre FQDN : **mail.abriXX.tech**    
 >- Un **ping** de votre FQDN "mail.abriXX.tech" doit pointer vers votre loopback (_64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.054 ms_).   
 >- Un **ping** de core.vault-tec.tech doit afficher l'IP 10.20.30.250  
+>- Un `dig vault-tec.tech` doit vous indiquer un résultat avec un hôte (**A**) égal à **core.vault-tec.tech** en tant que **serveur d'autorité (SOA)**  
 >- Vous devez pouvoir communiquer avec Internet (un ping vers google.com suffira)  
 >
 >Quelques commandes utiles :
