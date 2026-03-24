@@ -31,7 +31,7 @@ Vous pouvez la télécharger directement en cliquant sur ce lien : [LAB Stagiair
 | Configuration VirtualBox      | Adapter 1       | Adapter 2                        | Observations                                               |
 | ----------------------------- | --------------- | -------------------------------- | ---------------------------------------------------------- | 
 | Mode d'accès réseau           | Réseau interne  | Accès par pont (ou NAT)          | Utilisez le NAT si l'_accès par pont_ ne fonctionne pas    |
-| Name                          | MESSEC          | _le nom de votre carte réseau (Wifi)     |                                                            |
+| Name                          | MESSEC          | _le nom de votre carte réseau (Wifi)_     |                                                            |
 | Advanced -> Mode Promiscuité  | Allow All       | Refuser                          |                     |  
  
 
@@ -52,7 +52,7 @@ Le protocole **IMAP**, quant-à lui est utilisé pour synchroniser les e-mails
 
 | Login | Password | Observations                    |
 | ----- | -------- | ------------------------------- |
-| root  | toor     | super-admin                     |
+| root  | toor     | _super-user_                     |
 | user  | resu     | user fait partie du groupe sudo |
 
 **Rappel :** Vous n'avez accès qu'à la VM **abriXX.tech**. Ces identifiants ne fonctionneront pas sur **core.vault-tec.tech**.   
@@ -176,8 +176,9 @@ sudo apt-get update && apt install bind9 dnsutils -y
 ```
 
 Les fichiers de configuration de Bind se trouvent dans le répertoire **/etc/bind**  
-Par défaut, ce répertoire contient déjà un ensemble de fichiers de configuration. En détail :  
+Par défaut, ce répertoire contient déjà un ensemble de fichiers de configuration.   
 
+En détail :   
 Les fichiers **db.nom** correspondent aux fichiers de zones intégrés par défaut dans **Bind**. Vous pouvez vous en inspirer en tant que modèle pour la création de vos fichiers de zones.  
 Le fichier **named.conf** est le fichier de configuration principal de Bind9. Il contient des directives "**include**" pour charger 3 autres fichiers :    
     - "**named.conf.options**" contient les options de configuration de Bind   
