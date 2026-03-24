@@ -12,23 +12,34 @@ Mettre en place et configurer votre propre serveur de messagerie pour en compren
 
 ### 📚 Enoncé  
 
-Vous partirez d'une machine virtuelle Debian 13.1.0.amd64 fraîchement installée, et installerez un serveur de messagerie Postfix/Dovecot complet afin de pouvoir envoyer et recevoir des emails entre les abris. Le formateur aura pour adresse superviseur@vault-tec.tech sur le serveur **core.vault-tec.tech**  
+Votre lab virtuel est composé de deux machines virtuelles : **core.vault-tec.tech** et **abriXX.tech**
+* **core-vault-tec** est le serveur de messagerie principal, il est déjà configuré et vous n'avez pas les droits root dessus (_imaginez qu'il est à distance et que vous n'êtes pas censé y avoir accès_)  
+* **abriXX.tech** est la machine que vous allez configurer. Il s'agit d'une Debian 13.1.0.amd64 fraîchement installée sur laquelle vous allez installer et configurer un serveur de messagerie Postfix/Dovecot complet afin d'envoyer et recevoir des emails. L'adresse à contacter est superviseur@vault-tec.tech sur le serveur **core.vault-tec.tech**  
 
 
 💻 Les caractéristiques de votre machine sont les suivantes :  
 * Disque dur en format **VMDK de 40 Go**  
-* **2** cartes réseau Mode _Accès par pont_ liées à votre carte réseau physique  
-Mode Promiscuité (pour les deux interfaces) : **Allow VMs**  
 * **2 cœurs virtuels, 2go de RAM**  
 * **Important** : au moment de l'importation, **décochez Importer les disques durs comme VDI** pour éviter des ralentissements aléatoires de votre VM.  
 Vous pouvez la télécharger directement en cliquant sur ce lien : [LAB Stagiaire](https://drive.google.com/drive/folders/1M8YX85ozTqmqt4E4lqovFs2GMm4wmtuK?usp=sharing)
+* **2** cartes réseau : chaque machine virtuelle dispose de deux cartes réseau : **enp0s3** et **enp0s8**      
+* **enp0s3** est dédiée à la liaison directe entre les deux machines virtuelles. Sur VirtualBox, il s'agit de l'**adapter 1**   
+* **enp0s8** est votre carte réseau externe : Wifi ou filaire. Elle dépend de votre machine hôte. Il s'agit de l'**adapter 2** dans VirtualBox   
+
+**Configuration VirtualBox**
+
+| Configuration VirtualBox      | Adapter 1       | Adapter 2                        | Observations                                               |
+| ----------------------------- | --------------- | -------------------------------- | ---------------------------------------------------------- | 
+| Mode d'accès réseau           | Réseau interne  | Accès par pont (ou NAT)          | Utilisez le NAT si l'_accès par pont_ ne fonctionne pas    |
+| Name                          | MESSEC          | _le nom de votre carte réseau (Wifi)     |                                                            |
+| Advanced -> Mode Promiscuité  | Allow All       | Refuser                          |                     |  
  
 
-Cette version dispose déjà des fichiers préconfigurés, et des addons invités de VirtualBox  
+Les machines virtuelles fournies disposent déjà des fichiers préconfigurés, et des addons invités de VirtualBox.    
 
+Pour que votre serveur fonctionne correctement, vous devrez installer deux applications essentielles : **Postfix** pour le SMTP/SMTPS et **Dovecot** pour le IMAP/IMAPS.   
 
-
-Pour que votre serveur fonctionne correctement, vous devrez installer deux applications essentielles : **Postfix** pour le SMTP/SMTPS et **Doveco**t pour le IMAP/IMAPS. En résumé, le protocole SMTP (Simple Mail Transfer Protocol) gère l’envoi et le routage des e-mails entre serveurs, tandis que le protocole IMAP (Internet Message Access Protocol) permet aux clients de messagerie d’accéder à leurs boîtes mail et de les synchroniser sur plusieurs appareils. En plus de gérer la réception des messages, Dovecot assure l’authentification des utilisateurs et peut organiser automatiquement les courriels dans des dossiers. Par exemple, vous pouvez définir une règle pour déplacer tous les messages envoyés à superviseur@abri99.tech dans le dossier Superviseur.  
+Pour rappel, le protocole SMTP (_Simple Mail Transfer Protocol_) gère l’envoi et le routage des e-mails entre serveurs, tandis que le protocole IMAP (_Internet Message Access Protocol_) permet aux clients de messagerie d’accéder à leurs boîtes mail et de les synchroniser sur plusieurs appareils. En plus de gérer la réception des messages, Dovecot assure l’authentification des utilisateurs et peut organiser automatiquement les courriels dans des dossiers. Par exemple, vous pouvez définir une règle pour déplacer tous les messages reçus de la part d'un autre superviseur dans un dossier spécifique.  
 
 Lorsque vous envoyez un message depuis votre client **SMTP** — par exemple **Mozilla Thunderbird** — celui-ci est d’abord transmis au service **Postfix** de votre serveur, qui se charge ensuite de l’acheminer jusqu’à sa destination finale.  
 
@@ -44,6 +55,7 @@ Le protocole **IMAP**, quant-à lui est utilisé pour synchroniser les e-mails
 | root  | toor     | super-admin                     |
 | user  | resu     | user fait partie du groupe sudo |
 
+**Rappel :** Vous n'avez accès qu'à la VM **abriXX.tech**. Ces identifiants ne fonctionneront pas sur **core.vault-tec.tech**.   
 
 
 **Pour plus de facilité, considérez que toutes les commandes qui suivront seront à exécuter avec les droits root**
@@ -58,12 +70,16 @@ ___
 ## 📑 Phase 1 : Configuration de base
 ___
 
+Commencez par choisir **un numéro d'abri**.   
+Celui-ci doit être compris entre 1 et 100 (_exemple : abri1, abri2, ...abri99, abri100._)   
+Vous pouvez vous inspirer de [la liste des abris de Vault-tec](https://fallout-wiki.com/Abri_Vault-Tec#Liste_des_abris)   
+Ce numéro devra être unique pour tous les étudiants.   
 
-Configurer le réseau pour pouvoir joindre le serveur central de Vault-Tec à l'adresse : 10.20.30.250  
-Une modification du fichier **/etc/hosts** sera nécessaire  
+Configurez le réseau pour pouvoir joindre le serveur central de Vault-Tec à l'adresse : 10.20.30.250  
+Une modification du fichier **/etc/hosts** est nécessaire.   
 
-La première interface **enp0s3** sera configurée pour joindre le réseau de Vault-Tec : **10.20.30.X/24** (_**X** correspond au numéro de votre abri_)  
-La seconde interface **enp0s8** devra être configurée pour joindre le réseau Internet (réseau DHCP de la salle de formation)  
+La première interface **enp0s3** est déjà préconfigurée pour joindre le réseau de Vault-Tec : **10.20.30.X/24** (_**X** correspond au numéro de votre abri_).  
+La seconde interface **enp0s8** est normalement configurée pour joindre le réseau Internet (réseau DHCP de la salle de formation).  
 
 Voici a quoi devrait ressembler le fichier **/etc/network/interfaces** (le fichier est prérempli):  
 ```
@@ -82,7 +98,7 @@ allow-hotplug enp0s3
 iface enp0s3 inet static
  address 10.20.30.XX   # REMPLACEZ LE DERNIER OCTET PAR VOTRE NUMERO D'ABRI
  netmask 255.255.255.0
- dns-domain abriXX.tech  # REMPLACEZ LES XX PAR VOTRE NUMERO D'ABRI
+ dns-domain abriXX.tech  # REMPLACEZ BIEN LE NOM ET LES XX PAR VOTRE NUMERO D'ABRI
  dns-nameservers 127.0.0.1
 
 # INTERFACE enp0s8 vers RESEAU EXTERNE en DHCP
@@ -113,12 +129,11 @@ Vous l'aurez compris, votre serveur aura pour FQDN : **mail.abriXX.tech**
 
 >[!IMPORTANT]
 > #### ✅ Validation de la phase 1  
->- La commande `domainname` doit afficher votre domaine : **abriXX.tech**
->- La commande `hostname` doit afficher votre nom de machine : **mail**
->- Depuis votre navigateur, vous devez accéder au site http://vault-tec.tech
->- Un **ping** de votre FQDN "mail.abriXX.tech" doit pointer vers 127.0.0.1 (ou 127.0.1.1)
->- Un **ping** de core.vault-tec.tech doit afficher l'IP 10.20.30.250
->- Vous devez pouvoir communiquer avec Internet (un ping vers 8.8.8.8 suffira)
+>- La commande `hostname` doit afficher votre nom de machine : **mail**  
+>- La commande `hostname -f` doit afficher votre FQDN : **mail.abriXX.tech**    
+>- Un **ping** de votre FQDN "mail.abriXX.tech" doit pointer vers votre loopback (_64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.054 ms_).   
+>- Un **ping** de core.vault-tec.tech doit afficher l'IP 10.20.30.250  
+>- Vous devez pouvoir communiquer avec Internet (un ping vers google.com suffira)  
 >
 >Quelques commandes utiles :
 >`hostname --short`  
