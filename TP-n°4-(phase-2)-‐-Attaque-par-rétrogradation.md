@@ -55,7 +55,7 @@ sudo wireshark
 
 Commençons par envoyer des emails à notre serveur. Pour cela nous allons utiliser **swaks**
 
-> **Swaks** est un outil en ligne de commande conçu pour tester et interagir avec les serveurs SMTP. Vous trouverez toutes les informations utiles dans l'annexe dédiée
+> **Swaks** est un outil en ligne de commande conçu pour tester et interagir avec les serveurs SMTP. Vous trouverez toutes les informations utiles dans l'[annexe dédiée](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B04-(phase-2)-%E2%80%90-Attaque-par-r%C3%A9trogradation#fonctionnalit%C3%A9s-cl%C3%A9s-de-swaks)
 
 Pour l'installer :
 ```
@@ -168,7 +168,7 @@ Exemple de réponse du serveur :
 
 
 Vous pouvez observer ce comportement en analysant une capture réseau PCAP (avec Wireshark)
-Pour aller plus loin, vous pouvez consulter [Wikipédia](https://fr.wikipedia.org/wiki/Attaque_par_repli) et trouver différents exemples d'attaque courantes sur Internet.
+Pour aller plus loin, vous pouvez consulter [Wikipédia](https://fr.wikipedia.org/wiki/Attaque_par_repli) et trouver différents exemples d'attaques courantes sur Internet.
 
 ---
 
