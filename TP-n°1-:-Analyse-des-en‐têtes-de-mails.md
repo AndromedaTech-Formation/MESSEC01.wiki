@@ -6,12 +6,14 @@
 
 ### 👨‍🏫 Présentation
 Après avoir appris (ou revu) les fondamentaux du fonctionnement d'une messagerie électronique, vous allez analyser des en-têtes d'email pour comprendre le cheminement et les protocoles mis en œuvre lors d'un transfert.
-
+ 
 
 ### 🎯 Objectifs
 Comprendre les mécanismes et protocoles mis en œuvre lors d'un transfert de mail, en analysant son en-tête  
 🛡️ **Objectif de défense** : Découvrir le fonctionnement des protocoles et des mécanismes de sécurité qui viennent les compléter dans l'acheminement d'un mail.     
 ⚔️ **Objectif d'attaque** : Constater le nombre conséquent d'information qui peut être récolté par un attaquant en quête d'informations.       
+
+⏱️**Durée de l'exercice** : 45 minutes   
 
 ### 📚 Enoncé
 
