@@ -608,7 +608,7 @@ Pour plus de simplicité, le fichier a été nettoyé. Seules les lignes utiles 
 
 ```bash
 myorigin = /etc/mailname
-myhostname = mail.abriXX.tech                                                                   ##### A ADAPTER
+myhostname = mail.abriXX.tech
 
 smtpd_banner = \$myhostname ESMTP \$mail_name (Debian/GNU)
 biff = no
@@ -633,14 +633,14 @@ smtpd_tls_loglevel = 1
 smtpd_tls_session_cache_database = btree:\${data_directory}/smtpd_scache
 
 smtpd_tls_CAfile = /etc/ssl/cacert.pem
-smtpd_tls_cert_file = /etc/ssl/certs/abriXX.tech.crt                                             ##### A ADAPTER
-smtpd_tls_key_file = /etc/ssl/private/abriXX.tech.key                                            ##### A ADAPTER
+smtpd_tls_cert_file = /etc/ssl/certs/abriXX.tech.crt
+smtpd_tls_key_file = /etc/ssl/private/abriXX.tech.key
 smtpd_tls_security_level = may
 smtp_tls_security_level = may
 smtp_tls_CAfile = /etc/ssl/cacert.pem
 smtp_tls_CApath = /etc/ssl/certs
-smtp_tls_cert_file = /etc/ssl/certs/abriXX.tech.crt                                             ##### A ADAPTER
-smtp_tls_key_file = /etc/ssl/private/abriXX.tech.key                                            ##### A ADAPTER
+smtp_tls_cert_file = /etc/ssl/certs/abriXX.tech.crt
+smtp_tls_key_file = /etc/ssl/private/abriXX.tech.key
 smtpd_tls_received_header = yes
 smtpd_tls_ask_ccert = yes
 smtpd_tls_loglevel = 1
@@ -666,7 +666,7 @@ inet_protocols = all
 # ---- Virtual domains & Dovecot LMTP ----
 alias_maps = 
 alias_database = 
-virtual_mailbox_domains = abriXX.tech                                                             ##### A ADAPTER
+virtual_mailbox_domains = abriXX.tech
 virtual_alias_maps = hash:/etc/postfix/virtual
 virtual_mailbox_base = /mails/
 # IMPORTANT: verify recipients; use a map (hash/sql/ldap) or you'll accept unknown users.
@@ -1377,7 +1377,7 @@ L'installation du package va créer un utilisateur **opendkim** qui devra être 
 La clé sera de _1024 bits_, stockée dans _/etc/dkimkeys_ pour votre domaine dont le sélecteur sera nommé _default_
 
 ```
-sudo -u opendkim opendkim-genkey -b 1024 -D /etc/dkimkeys -d abriXX.tech -s default
+sudo -u opendkim opendkim-genkey -b 1024 -D /etc/dkimkeys/abriXX.tech -d abriXX.tech -s default
 ```
 
 
