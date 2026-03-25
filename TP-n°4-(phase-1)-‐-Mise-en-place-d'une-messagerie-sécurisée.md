@@ -10,6 +10,8 @@ Mettre en place et configurer votre propre serveur de messagerie pour en compren
 🛡️ **Objectif de défense :** S'assurer que votre configuration sera correcte pour empêcher votre serveur de devenir une passoire     
 ⚔️ **Objectif d'attaque :** Mieux comprendre les mécanismes d'authentification et de filtrage, pour mieux les appréhender    
 
+⏱️**Durée de l'exercice** : 5 heures  
+
 ### 📚 Enoncé  
 
 Votre lab virtuel est composé de deux machines virtuelles : **core.vault-tec.tech** et **abriXX.tech**
@@ -1198,7 +1200,8 @@ Cliquez sur **OK** et **confirmez l'exception de sécurité**
 >[!IMPORTANT]
 > #### ✅ Validation de la phase 7  
 >
->Envoyez vos premiers mails et vérifiez que tout fonctionne correctement    
+>Envoyez-vous un mail (de votre abri vers votre abri) pour vous assurer que votre serveur fonctionne correctement en local.  
+>Envoyez vos premiers mails vers `superviseur@vault-tec.tech` et vérifiez la bonne réception en ouvrant la boite mail de _superviseur@vault-tec.tech_ depuis la vm de core.vault-tec.tech. (vous pouvez aussi configurer depuis votre VM AbriXX le compte mail de superviseur@vault-tec.tech, le mot de passe est `supersuperviseur` et le serveur de mail est `core.vault-tec.tech`).          
 
 
 _______
@@ -1590,8 +1593,8 @@ et pour le domaine Vault-tec.tech : `rndc retransfer vault-tec.tech`
 >
 >Vérifiez si votre enregistrement DMARC est bien diffusé : `dig TXT _dmarc.abriXX.tech` et `nslookup -type=TXT _dmarc.abriXX.tech`    
 >   
-> Envoyez et recevez des emails vers d'autres abris et vers Vault-tec (superviseur@vault-tec.tech), pour vérifier si les mails que vous recevez répondent à la politique DMARC de votre domaine ou non.  
-> Les mails envoyés depuis des domaines configurés devraient arriver sans difficulté et afficher une réussite au SPF-Pass tandis que les autres devraient (théoriquement) arriver dans vos spams, car non conformes à la politique de sécurité et de filtrage (en fonction de la politique que vous avez choisie).  
+> Envoyez et recevez des emails vers Vault-tec (superviseur@vault-tec.tech), pour vérifier si les mails que vous recevez répondent à la politique DMARC de votre domaine ou non.  
+> Les mails devraient arriver sans difficulté et afficher une réussite au SPF-Pass tandis que les autres devraient (théoriquement) arriver dans vos spams, car non conformes à la politique de sécurité et de filtrage, en fonction de la politique que vous avez choisie.  
 > 
 
 
