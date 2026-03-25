@@ -126,6 +126,19 @@ Appliquez les nouveaux paramètres : `sysctl -p`
 
 Vous l'aurez compris, votre serveur aura pour FQDN : **mail.abriXX.tech**  
 
+nous allons forcer toutes les requêtes DNS à passer vers notre service Bind, plutôt que d'être envoyées vers le résolveur DNS de notre réseau (DHCP)  
+Installez le service **resolvconf** avec la commande `apt-get install resolvconf`  
+Modifiez le fichier _/etc/resolvconf/resolv.conf.d/head_ en rajoutant les lignes suivantes :  
+```bash
+domain abriXX.tech
+nameserver 10.20.30.XX
+nameserver 127.0.0.1
+nameserver 10.20.30.250
+```
+_On force les requêtes à être résolues par notre service local, et si besoin, vers le serveur DNS de Vault-Tec.tech (10.20.30.250)_  
+
+Pour actualiser la configuration de resolvconf, exécutez la commande suivante : `resolvconf -u`
+
 
 >[!IMPORTANT]
 > #### ✅ Validation de la phase 1  
@@ -236,21 +249,6 @@ options {
 
 
 La mise en place d'une ACL est nécessaire pour limiter la communication de votre serveur DNS au seul réseau de Vault-Tec. Ainsi, **seules les machines du LAN Vault-Tec peuvent contacter ce serveur DNS**. Ainsi, nous autorisons "**10.20.30.0/24**", le serveur lui-même (**localhost**) et en dernier recours, les réseaux auxquels il est connecté, soit "**le réseau de la salle de formation**" (**localnets**).  
-
-
-
-Maintenant que notre service DNS local est configuré (sommairement), nous allons forcer toutes les requêtes DNS à passer vers notre service Bind, plutôt que d'être envoyées vers le résolveur DNS de notre réseau (DHCP)  
-Installez le service **resolvconf** avec la commande `apt-get install resolvconf`  
-Modifiez le fichier _/etc/resolvconf/resolv.conf.d/base_ en rajoutant les lignes suivantes :  
-```bash
-domain abriXX.tech
-nameserver 10.20.30.XX
-nameserver 127.0.0.1
-nameserver 10.20.30.250
-```
-_On force les requêtes à être résolues par notre service local, et si besoin, vers le serveur DNS de Vault-Tec.tech (10.20.30.250)_  
-
-Pour actualiser la configuration de resolvconf, exécutez la commande suivante : `resolvconf -u`  
 
 Et on redémarre le service Bind9 : `systemctl restart named.service` et on en profite pour l'activer au démarrage : `systemctl enable named.service`  
 
@@ -437,7 +435,7 @@ Concernant les enregistrements :
 - **dns	IN	CNAME	mail** : Ajout d'un alias pour faire correspondre **dns** à **mail**. Ainsi, si on cherche à joindre **dns.abriXX.tech**, c'est **mail.abriXX.tech** qui répondra car il héberge le service de résolution de noms.  
 - **@	IN	MX	10	mail.abriXX.tech.** : Enregistrement **MX** déclarant notre serveur de messagerie **mailabriXX.tech** au sein de notre zone.  
 
-**Note** : dans le fichier tout ce qui est après un point virgule n'est pas pris en compte par **Bind**. Pour cause, ce sont des commentaires.  
+**Note** : dans le fichier, tout ce qui est après un point virgule n'est pas pris en compte par **Bind**. Pour cause, ce sont des commentaires.  
 
 
 Pour finir, nous allons créer le fichier dédié à la zone de recherche inversée pour le réseau "10.20.30.0/24", correspondant au réseau local de Vault-Tec. Ceci permettra d'obtenir un nom d'hôte à partir d'une adresse IP, soit l'inverse du fonctionnement d'une zone de recherche directe.  
@@ -1247,7 +1245,7 @@ Indique qu'il s'agit d'une version SPF (toujours spf1).
 
 Pour votre serveur, l'enregistrement sera :  
 ```
-@	IN	TXT	"v=spf1 mx include:mail.abriXX.tech ip4:10.20.30.XX ~all
+@	IN	TXT	"v=spf1 mx include:mail.abriXX.tech ip4:10.20.30.XX ~all"
 ```
 
 vous devez l'inclure dans votre fichier de zone dans Bind9 : `/etc/bind/db.abriXX.tech`  
