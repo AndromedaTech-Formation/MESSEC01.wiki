@@ -1098,7 +1098,7 @@ openssl req -new -key /etc/ssl/private/abriXX.tech.key -out /etc/ssl/certs/abriX
 - Générons maintenant **un certificat** x509 SSL/TLS auto-signé  
   _.crt pour Certificate_
 ```
-openssl x509 -req -days 365 -in /etc/ssl/certs/$NEW_DOMAIN.csr -signkey /etc/ssl/private/$NEW_DOMAIN.key -out /etc/ssl/certs/$NEW_DOMAIN.crt
+openssl x509 -req -days 365 -in /etc/ssl/certs/abriXX.tech.csr -signkey /etc/ssl/private/abriXX.tech.key -out /etc/ssl/certs/abriXX.tech.crt
 ```
 
 
@@ -1115,7 +1115,7 @@ mv /etc/ssl/private/abriXX.tech.key.nopass /etc/ssl/private/abriXX.tech.key
 
 - Nous allons créer notre propre autorité de certification  
 ```
-openssl req -new -x509 -extensions v3_ca -keyout /etc/ssl/cakey.pem -out /etc/ssl/cacert.pem -days 3650 -subj "/C=FR/ST=BRETAGNE/L=VANNES/CN=mail/emailAddress=admin@abriXX.tech"
+openssl req -new -x509 -extensions v3_ca -keyout /etc/ssl/cakey.pem -out /etc/ssl/cacert.pem -days 3650 -subj "/C=FR/ST=BRETAGNE/L=VANNES/CN=mail/emailAddress=superviseur@abriXX.tech"
 ```
 
 
