@@ -16,6 +16,8 @@ Analyser des en-têtes de mail complexes et déterminer le cheminement d'un mail
 🛡️ **Objectif de défense :** Vérifier si des sécurités ont été mises en œuvre lors du transfert du mail et déterminer leur efficacité.  
 ⚔️ **Objectif d'attaque :** Repérer les éléments d'intérêt qui permettrait à un attaquant d'obtenir des informations sur l'architecture réseau  
 
+⏱️**Durée de l'exercice** : 1 heure  
+
 ### ✅ Validation des résultats  
 **Cet exercice est soumis à la validation de vos résultats.**  
 Vous devez renseigner vos réponses dans un formulaire dédié accessible [ici](https://docs.google.com/forms/d/e/1FAIpQLScjSSLrjqnpuw43_ZiKS2OZRht42O18Kd7cNNzo7p4Zl_M1MQ/viewform)  
