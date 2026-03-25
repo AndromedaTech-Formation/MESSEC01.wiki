@@ -1598,3 +1598,102 @@ et pour le domaine Vault-tec.tech : `rndc retransfer vault-tec.tech`
 > 
 
 
+## 🔮 Annexes  
+
+#### Comment fonctionne l'envoi d'un email  
+**Le dialogue SMTP : la conversation entre deux serveurs**  
+Pour comprendre pourquoi la configuration HELO/EHLO est si importante, il faut d'abord comprendre comment deux serveurs de messagerie communiquent entre eux. Ce dialogue obéit à un protocole standardisé, le protocole SMTP (_Simple Mail Transfer Protocol_), qui définit précisément la séquence d'échanges permettant à un serveur émetteur de remettre un message à un serveur destinataire.
+
+
+Ce dialogue ressemble à une conversation formelle avec des étapes bien définies. Le serveur émetteur établit une connexion TCP sur le port 25 (ou 587 pour les clients), puis les deux serveurs s'échangent des commandes textuelles standardisées. Chaque étape de cet échange conditionne la suite : si l'une d'elles échoue ou génère une réponse négative, l'email est rejeté ou mis en quarantaine, souvent sans que l'expéditeur humain en soit informé de façon explicite.
+
+
+**Le HELO/EHLO : la carte de visite de votre serveur**
+La toute première commande qu'envoie un serveur émetteur après avoir établi la connexion est HELO (ou son successeur moderne EHLO, qui supporte les extensions SMTP). Cette commande est suivie d'un nom d'hôte : c'est littéralement la façon dont le serveur se présente. Par exemple : `EHLO mail.vault-tec.tech`.
+
+
+Ce nom d'hôte déclaré dans le HELO/EHLO est ensuite croisé par le serveur destinataire avec plusieurs éléments vérifiables : l'adresse IP réelle d'où provient la connexion, l'enregistrement DNS de type A associé à ce nom d'hôte, et l'enregistrement PTR (reverse DNS) de l'adresse IP. Si ces trois éléments ne sont pas cohérents entre eux, le serveur destinataire dispose d'une raison solide de considérer l'émetteur comme non fiable. C'est précisément là que réside le problème dans la majorité des configurations par défaut des serveurs mutualisés ou mal paramétrés.
+
+
+**SPF, DKIM et DMARC : les trois piliers de l'authentification email**  
+Le HELO/EHLO n'est qu'une première couche d'identification. Il s'inscrit dans un écosystème d'authentification plus large que tout responsable technique ou responsable digital doit maîtriser pour évaluer la solidité de son infrastructure d'envoi. Les trois mécanismes complémentaires sont SPF, DKIM et DMARC.
+
+
+Le SPF (_Sender Policy Framework_) est un enregistrement DNS qui liste les adresses IP autorisées à envoyer des emails au nom d'un domaine. Le DKIM (_DomainKeys Identified Mail_) ajoute une signature cryptographique à chaque email, permettant au destinataire de vérifier que le message n'a pas été altéré en transit. Le DMARC (_Domain-based Message Authentication, Reporting and Conformance_) définit quoi faire lorsque SPF ou DKIM échoue, et permet au propriétaire du domaine de recevoir des rapports sur les tentatives d'envoi en son nom.
+
+
+Ces trois mécanismes sont devenus des prérequis de fait pour toute communication email professionnelle. Mais ils ne suffisent pas si le HELO/EHLO est mal configuré : un email peut passer les vérifications SPF et DKIM tout en étant rejeté ou pénalisé à cause d'une incohérence dans l'identification initiale du serveur. Les couches d'authentification fonctionnent en parallèle, pas en substitution.  
+
+
+**Le problème du HELO mal configuré**  
+_Quand la carte de visite ne correspond pas à l'expéditeur_   
+Le scénario le plus fréquemment rencontré dans les environnements de serveurs mutualisés ou de VPS configurés sans attention particulière est le suivant : le serveur Postfix (ou Exim, ou sendmail) est installé avec un nom d'hôte générique attribué par le fournisseur d'hébergement, souvent de type vpsXXXXX.provider.com ou dedicated-server-XXX.datacenter.net. Ce nom d'hôte est celui que le serveur va utiliser dans sa commande HELO/EHLO, indépendamment du domaine depuis lequel les emails sont envoyés.
+
+
+Concrètement, cela signifie qu'un email envoyé depuis contact@monentreprise.fr sera présenté par un serveur qui se déclare comme vps12345.hebergeur.com. Le serveur destinataire va alors effectuer une vérification : est-ce que l'IP de vps12345.hebergeur.com correspond bien à l'IP d'où provient la connexion ? Est-ce que le PTR de cette IP pointe bien vers vps12345.hebergeur.com ? Dans le meilleur des cas, ces vérifications passent mais génèrent un score de méfiance. Dans le pire des cas — et c'est fréquent — elles échouent, et l'email est rejeté.
+
+
+**Les blacklists : Spamhaus et les autres**  
+Une configuration HELO incohérente expose également le serveur à une inscription progressive dans les bases de données [antispam](https://www.sites-internet-easy.fr/2025/12/antispam.html) de référence. Spamhaus, Barracuda, SpamCop, SURBL, et une dizaine d'autres organismes maintiennent des listes d'adresses IP et de domaines dont le comportement d'envoi a été jugé suspect. Ces listes sont consultées en temps réel par les serveurs destinataires lors de chaque tentative de livraison.  
+
+
+Un serveur qui se présente de façon incohérente, qui envoie des volumes inhabituels, ou dont le PTR reverse DNS est absent ou générique, va progressivement accumuler des signaux négatifs auprès de ces organismes. L'inscription sur une blacklist peut intervenir sans aucun comportement malveillant de la part de l'entreprise : il s'agit simplement d'une configuration technique insuffisante qui ressemble, aux yeux des algorithmes, à un comportement de spammeur.  
+
+
+Le problème est que la sortie d'une blacklist — notamment Spamhaus — peut être longue et fastidieuse. Certaines blacklists exigent une procédure de délisting manuelle avec justification technique. D'autres appliquent des délais automatiques. Dans tous les cas, pendant la période d'inscription, une part significative des emails envoyés depuis ce serveur n'atteindra pas sa destination.  
+
+
+**Exemple concret d'un message de rejet SMTP**  
+Voici un exemple typique de message de rejet que l'on peut observer dans les logs d'un serveur Postfix mal configuré :
+
+```
+550 5.7.1 Service unavailable; Client host [82.XX.XX.XX] blocked using Spamhaus; https://www.spamhaus.org/query/ip/82.XX.XX.XX
+
+```
+
+Ou encore :
+
+```
+550-5.7.26 This message does not have authentication information or fails to pass authentication checks. To best protect our users from spam, the message has been blocked.
+
+```
+
+Ces messages, visibles uniquement dans les journaux techniques du serveur émetteur, sont rarement remontés au responsable de l'entreprise. L'email disparaît dans un silence technique. C'est pourquoi la surveillance proactive des logs de messagerie et la mise en place d'alertes sur les erreurs de livraison font partie des bonnes pratiques d'une [maintenance d'hébergement sérieuse](https://www.sites-internet-easy.fr/2025/11/hebergement-securise-maintenance-easy.html).
+
+
+**La solution technique : aligner HELO, A record et PTR**  
+_Comprendre l'alignement HELO / A record / PTR_  
+La correction d'un problème de HELO mal configuré repose sur un principe simple : les trois éléments qui permettent d'identifier un serveur d'envoi doivent être cohérents entre eux. Ces trois éléments sont le nom d'hôte déclaré dans la commande HELO/EHLO, l'enregistrement DNS de type A de ce nom d'hôte (qui doit résoudre vers l'IP du serveur), et l'enregistrement PTR (reverse DNS) de cette IP (qui doit pointer vers le même nom d'hôte).
+
+
+Prenons un exemple concret. Si le serveur d'envoi possède l'adresse IP 82.66.XX.XX et que l'on souhaite qu'il se présente comme mail.vault-tec.tech, la configuration correcte implique : que mail.vault-tec.tech possède un enregistrement A pointant vers 82.66.XX.XX, que l'IP 82.66.XX.XX possède un enregistrement PTR (configuré auprès du fournisseur d'hébergement ou de l'opérateur réseau) pointant vers mail.vault-tec.tech, et que la directive myhostname dans la configuration Postfix soit définie sur mail.vault-tec.tech.  
+
+
+Lorsque ces trois éléments sont correctement alignés, le serveur destinataire peut effectuer une vérification forward-confirmed reverse DNS (FCrDNS), considérée comme l'un des indicateurs les plus fiables de la légitimité d'un serveur d'envoi.  
+
+
+**Configuration Postfix multi-domaines avec smtp_helo_name**  
+Dans les environnements de serveurs dédiés hébergeant plusieurs domaines, la question de la configuration HELO se complexifie. Postfix, le serveur de messagerie open source le plus utilisé dans les environnements Linux professionnels, offre plusieurs directives pour gérer cette situation.  
+
+
+La directive `smtp_helo_name` dans main.cf permet de définir le nom d'hôte utilisé dans la commande EHLO lors des connexions sortantes. Elle prend par défaut la valeur de _$myhostname_. Dans un contexte multi-domaines, il est recommandé de définir myhostname sur le nom d'hôte principal du serveur (celui pour lequel le PTR est configuré), et de s'assurer que ce nom d'hôte principal est bien celui utilisé pour toutes les connexions sortantes, indépendamment du domaine émetteur.  
+
+
+Une configuration type dans /etc/postfix/main.cf pourrait ressembler à :
+
+```
+myhostname = mail.monserveur.fr
+smtp_helo_name = $myhostname
+myorigin = /etc/mailname
+
+```
+
+Il convient également de vérifier les directives **mydomain**, **mynetworks**, et **inet_interfaces** pour s'assurer qu'elles n'entrent pas en conflit avec la configuration du nom d'hôte. Une modification de myhostname nécessite un rechargement de Postfix (postfix reload) pour prendre effet.
+
+
+**Vérification et validation de la configuration**
+Une fois la configuration modifiée, la vérification doit être méthodique. En ligne de commande, on peut tester la résolution DNS directe et inverse avec les commandes dig core.vault-tec.tech A (qui doit retourner l'IP du serveur) et dig -x 10.20.30.250 (qui doit retourner core.vault-tec.tech). La correspondance entre ces deux résultats confirme l'alignement FCrDNS.
+
+
+Pour tester manuellement la commande EHLO telle que la voit le serveur destinataire, on peut utiliser telnet ou openssl depuis un serveur externe : `openssl s_client -starttls smtp -connect mail.destinataire.fr:25`. Cette commande permet d'observer en temps réel le dialogue SMTP et de vérifier que le serveur destinataire accepte bien l'identification EHLO sans retourner d'erreur.
+
