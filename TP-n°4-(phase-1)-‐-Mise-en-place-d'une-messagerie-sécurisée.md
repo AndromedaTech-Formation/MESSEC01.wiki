@@ -151,7 +151,7 @@ Pour actualiser la configuration de resolvconf, exécutez la commande suivante :
 >- Un `dig vault-tec.tech` doit vous indiquer un résultat avec un hôte (**A**) égal à **core.vault-tec.tech** en tant que **serveur d'autorité (SOA)**  
 >- Vous devez pouvoir communiquer avec Internet (un ping vers google.com suffira)  
 >
->Quelques commandes utiles :
+>Quelques commandes utiles :   
 >`hostname --short`  
 >`hostname --domain`  
 >`hostname --fqdn`  
@@ -706,12 +706,18 @@ La configuration reste basique, nous n'allons modifier que les directives adéqu
 
 Pour qu'un serveur de messagerie fonctionne, il faut que la structure de base soit correcte. Il est nécessaire de configurer au minimum ces variables :  
 
-- `myhostname`: par exemple mail.abriXX.tech  
-- `myorigin`: généralement identique à `$mydomain`  
-- `inet_interfaces = all` accepte les connexions de toutes les interfaces    
-- `home_mailbox = Maildir/` trie les e-mails dans le format sécurisé Maildir   
-
-Ces paramètres déterminent la manière dont le serveur envoie, reçoit et stocke localement les e-mails. Il ne faut pas négliger la variable `mynetworks` qui doit être définie de manière appropriée afin que seules les adresses IP souhaitées aient des droits de relais. La définition précise de réseaux de confiance peut s'avérer particulièrement importante dans les grands environnements ou en présence de plusieurs adresses IPv4 et IPv6.  
+- `myhostname` : Nom d'hôte complet (FQDN) du serveur (exemple : _myhostname = mail.abriXX.tech_)  
+→ Doit correspondre à un enregistrement DNS valide (A/AAAA).  
+- `mydomain` : Domaine principal du serveur (si différent de myhostname) exemple : _mydomain = abriXX.tech_   
+→ Utilisé pour générer des adresses e-mail par défaut.  
+- `myorigin` : Domaine utilisé pour les e-mails sortants (si non spécifié, _myhostname_ ou _$mydomain_ est utilisé) exemple : _myorigin = $mydomain_  
+→ Important pour éviter les erreurs de type "Sender address rejected".  
+- `inet_interfaces` : Interfaces sur lesquelles Postfix écoute.  
+→ Pour écouter sur toutes les interfaces : _inet_interfaces = all_  
+→ Pour écouter uniquement sur localhost (ex: relais local) : inet_interfaces = loopback-only (Par défaut, Postfix écoute sur localhost uniquement).  
+- `mydestination` : Liste des domaines pour lesquels Postfix accepte les e-mails en local (livraison locale ou relais) exemple : _mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain_ 
+- `mynetworks` : Liste des réseaux autorisés à relayer des e-mails sans authentification. Exemple : _mynetworks = 127.0.0.0/8, [::1]/128, 192.168.1.0/24_   
+→ Restreignez cette liste pour éviter les relais ouverts.  
 
 Pour les configurations compatibles avec plusieurs domaines, il faut aussi `virtual_alias_domains` et `virtual_alias_maps` pour le configurer. Ainsi, plusieurs domaines peuvent être exploités sur le même serveur sans avoir besoin d'une instance séparée pour chaque domaine. La configuration principale reste la même ; Il faut seulement définir quels domaines sont résolus vers quels utilisateurs système locaux ou adresses externes.  
 
@@ -816,6 +822,7 @@ On peut voir que le fichier contient trois grands groupes :
 - `# ========== Public SMTP (port 25) ==========`   
 - `# ========== Submission (port 587) ==========`   
 - `# ========== SMTPS (port 465) ==========`   
+
 Pour chacun des groupes, il est possible de configurer les sous services (modules) de Postfix qui devront être utilisés dans le traitement des mails.  
 
 Correspondance des colonnes :  
@@ -1630,7 +1637,7 @@ _Quand la carte de visite ne correspond pas à l'expéditeur_
 Le scénario le plus fréquemment rencontré dans les environnements de serveurs mutualisés ou de VPS configurés sans attention particulière est le suivant : le serveur Postfix (ou Exim, ou sendmail) est installé avec un nom d'hôte générique attribué par le fournisseur d'hébergement, souvent de type vpsXXXXX.provider.com ou dedicated-server-XXX.datacenter.net. Ce nom d'hôte est celui que le serveur va utiliser dans sa commande HELO/EHLO, indépendamment du domaine depuis lequel les emails sont envoyés.
 
 
-Concrètement, cela signifie qu'un email envoyé depuis contact@monentreprise.fr sera présenté par un serveur qui se déclare comme vps12345.hebergeur.com. Le serveur destinataire va alors effectuer une vérification : est-ce que l'IP de vps12345.hebergeur.com correspond bien à l'IP d'où provient la connexion ? Est-ce que le PTR de cette IP pointe bien vers vps12345.hebergeur.com ? Dans le meilleur des cas, ces vérifications passent mais génèrent un score de méfiance. Dans le pire des cas — et c'est fréquent — elles échouent, et l'email est rejeté.
+Concrètement, cela signifie qu'un email envoyé depuis superviseur@vault-tec.tech sera présenté par un serveur qui se déclare comme vps12345.hebergeur.com. Le serveur destinataire va alors effectuer une vérification : est-ce que l'IP de vps12345.hebergeur.com correspond bien à l'IP d'où provient la connexion ? Est-ce que le PTR de cette IP pointe bien vers vps12345.hebergeur.com ? Dans le meilleur des cas, ces vérifications passent mais génèrent un score de méfiance. Dans le pire des cas — et c'est fréquent — elles échouent, et l'email est rejeté.
 
 
 **Les blacklists : Spamhaus et les autres**  
@@ -1666,7 +1673,7 @@ _Comprendre l'alignement HELO / A record / PTR_
 La correction d'un problème de HELO mal configuré repose sur un principe simple : les trois éléments qui permettent d'identifier un serveur d'envoi doivent être cohérents entre eux. Ces trois éléments sont le nom d'hôte déclaré dans la commande HELO/EHLO, l'enregistrement DNS de type A de ce nom d'hôte (qui doit résoudre vers l'IP du serveur), et l'enregistrement PTR (reverse DNS) de cette IP (qui doit pointer vers le même nom d'hôte).
 
 
-Prenons un exemple concret. Si le serveur d'envoi possède l'adresse IP 82.66.XX.XX et que l'on souhaite qu'il se présente comme mail.vault-tec.tech, la configuration correcte implique : que mail.vault-tec.tech possède un enregistrement A pointant vers 82.66.XX.XX, que l'IP 82.66.XX.XX possède un enregistrement PTR (configuré auprès du fournisseur d'hébergement ou de l'opérateur réseau) pointant vers mail.vault-tec.tech, et que la directive myhostname dans la configuration Postfix soit définie sur mail.vault-tec.tech.  
+Prenons un exemple concret. Si le serveur d'envoi possède l'adresse IP 10.20.XX.XX et que l'on souhaite qu'il se présente comme mail.vault-tec.tech, la configuration correcte implique : que mail.vault-tec.tech possède un enregistrement A pointant vers 10.20.XX.XX, que l'IP 10.20.XX.XX possède un enregistrement PTR (configuré auprès du fournisseur d'hébergement ou de l'opérateur réseau) pointant vers mail.vault-tec.tech, et que la directive _myhostname_ dans la configuration Postfix soit définie sur mail.vault-tec.tech.  
 
 
 Lorsque ces trois éléments sont correctement alignés, le serveur destinataire peut effectuer une vérification forward-confirmed reverse DNS (FCrDNS), considérée comme l'un des indicateurs les plus fiables de la légitimité d'un serveur d'envoi.  
@@ -1676,7 +1683,7 @@ Lorsque ces trois éléments sont correctement alignés, le serveur destinataire
 Dans les environnements de serveurs dédiés hébergeant plusieurs domaines, la question de la configuration HELO se complexifie. Postfix, le serveur de messagerie open source le plus utilisé dans les environnements Linux professionnels, offre plusieurs directives pour gérer cette situation.  
 
 
-La directive `smtp_helo_name` dans main.cf permet de définir le nom d'hôte utilisé dans la commande EHLO lors des connexions sortantes. Elle prend par défaut la valeur de _$myhostname_. Dans un contexte multi-domaines, il est recommandé de définir myhostname sur le nom d'hôte principal du serveur (celui pour lequel le PTR est configuré), et de s'assurer que ce nom d'hôte principal est bien celui utilisé pour toutes les connexions sortantes, indépendamment du domaine émetteur.  
+La directive `smtp_helo_name` dans main.cf permet de définir le nom d'hôte utilisé dans la commande EHLO lors des connexions sortantes. Elle prend par défaut la valeur de _$myhostname_. Dans un contexte multi-domaines, il est recommandé de définir _myhostname_ sur le nom d'hôte principal du serveur (celui pour lequel le PTR est configuré), et de s'assurer que ce nom d'hôte principal est bien celui utilisé pour toutes les connexions sortantes, indépendamment du domaine émetteur.  
 
 
 Une configuration type dans /etc/postfix/main.cf pourrait ressembler à :
@@ -1688,12 +1695,16 @@ myorigin = /etc/mailname
 
 ```
 
-Il convient également de vérifier les directives **mydomain**, **mynetworks**, et **inet_interfaces** pour s'assurer qu'elles n'entrent pas en conflit avec la configuration du nom d'hôte. Une modification de myhostname nécessite un rechargement de Postfix (postfix reload) pour prendre effet.
+Il convient également de vérifier les directives **mydomain**, **mynetworks**, et **inet_interfaces** pour s'assurer qu'elles n'entrent pas en conflit avec la configuration du nom d'hôte. Une modification de _myhostname_ nécessite un rechargement de Postfix (postfix reload) pour prendre effet.
 
 
 **Vérification et validation de la configuration**
-Une fois la configuration modifiée, la vérification doit être méthodique. En ligne de commande, on peut tester la résolution DNS directe et inverse avec les commandes dig core.vault-tec.tech A (qui doit retourner l'IP du serveur) et dig -x 10.20.30.250 (qui doit retourner core.vault-tec.tech). La correspondance entre ces deux résultats confirme l'alignement FCrDNS.
+Une fois la configuration modifiée, la vérification doit être méthodique. En ligne de commande, on peut tester la résolution DNS directe et inverse avec les commandes `dig core.vault-tec.tech A` (qui doit retourner l'IP du serveur) et `dig -x 10.20.30.250` (qui doit retourner **core.vault-tec.tech**). La correspondance entre ces deux résultats confirme l'alignement FCrDNS.
 
 
-Pour tester manuellement la commande EHLO telle que la voit le serveur destinataire, on peut utiliser telnet ou openssl depuis un serveur externe : `openssl s_client -starttls smtp -connect mail.destinataire.fr:25`. Cette commande permet d'observer en temps réel le dialogue SMTP et de vérifier que le serveur destinataire accepte bien l'identification EHLO sans retourner d'erreur.
+Pour tester manuellement la commande EHLO telle que la voit le serveur destinataire, on peut utiliser telnet ou openssl depuis un serveur externe :    
+`openssl s_client -starttls smtp -connect mail.destinataire.fr:25`   
+Cette commande permet d'observer en temps réel le dialogue SMTP et de vérifier que le serveur destinataire accepte bien l'identification EHLO sans retourner d'erreur.  
 
+
+_Consultez [la source](https://www.sites-internet-easy.fr/2026/03/delivrabilite-email-configuration-helo-ehlo-serveur-postfix.html) de cette annexe pour obtenir plus d'informations_  
