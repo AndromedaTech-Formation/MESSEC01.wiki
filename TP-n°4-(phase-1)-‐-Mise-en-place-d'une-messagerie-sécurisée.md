@@ -107,6 +107,8 @@ iface enp0s3 inet static
 auto enp0s8
 allow-hotplug enp0s8
 iface enp0s8 inet dhcp
+ dns-nameservers
+ dns-ignore-auto
 
 ```
 
@@ -114,7 +116,11 @@ Changez le nom d'hôte de votre système : `hostnamectl set-hostname mail`
 Ajoutez votre hôte à votre fichier **/etc/hosts** : `echo "127.0.0.1 mail.abriXX.tech mail" >> /etc/hosts`  
 Ajoutez le serveur principal de Vault-Tec à votre fichier hosts : `echo "10.20.30.250 core.vault-tec.tech vault-tec" >> /etc/hosts`  
 Ajoutez votre nom de domaine au système via la commande `sudo domainname abriXX.tech`  
-Désactivez l'IPv6 car nous ne l'utiliserons pas dans ce lab.  
+Astuce :  
+`dns-nameservers` : En laissant ce paramètre vide, on ignore les DNS poussés par le DHCP      
+`dns-ignore-auto` : permet d'ignorer les DNS automatiques (IPv6 inclus)   
+
+Désactivez l'IPv6 car nous ne l'utiliserons pas dans ce lab.    
   Les commandes sont les suivantes :   
 ```
 echo 'net.ipv6.conf.all.disable_ipv6 = 1' >> /etc/sysctl.conf
