@@ -60,7 +60,7 @@ services:
     ports:
       - "8008:8008"
     environment:
-      - SYNAPSE_SERVER_NAME=abriXX.vault-tec.tech
+      - SYNAPSE_SERVER_NAME=abriXX.tech
       - SYNAPSE_REPORT_STATS=no
 
   element:
@@ -81,8 +81,8 @@ _Vous pouvez également le télécharger directement depuis le dossier [Ressourc
 {
   "default_server_config": {
     "m.homeserver": {
-      "base_url": "http://VOTREDOMAINE:8008",
-      "server_name": "VOTREDOMAINE"
+      "base_url": "http://abriXX.tech:8008",
+      "server_name": "abriXX.tech"
     }
   }
 }
@@ -91,7 +91,7 @@ _Vous pouvez également le télécharger directement depuis le dossier [Ressourc
 
 Il vous reste à générer la configuration de Synapse (en prenant soin de l'adapter à votre domaine)  
 ```
-docker run -it --rm -v $(pwd)/synapse:/data -e SYNAPSE_SERVER_NAME=VOTREDOMAINE -e SYNAPSE_REPORT_STATS=no matrixdotorg/synapse:latest generate
+docker run -it --rm -v $(pwd)/synapse:/data -e SYNAPSE_SERVER_NAME=abriXX.tech -e SYNAPSE_REPORT_STATS=no matrixdotorg/synapse:latest generate
 ```
 
 Et finalement, **démarrez les conteneurs** :  
