@@ -107,9 +107,6 @@ iface enp0s3 inet static
 auto enp0s8
 allow-hotplug enp0s8
 iface enp0s8 inet dhcp
- dns-nameservers
- dns-ignore-auto
-
 ```
 
 Changez le nom d'hôte de votre système : `hostnamectl set-hostname mail`  
