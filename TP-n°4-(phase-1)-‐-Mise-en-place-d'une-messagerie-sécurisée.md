@@ -1390,36 +1390,36 @@ L'installation du package va créer un utilisateur **opendkim** qui devra être 
 La clé sera de _1024 bits_, stockée dans _/etc/dkimkeys_ pour votre domaine dont le sélecteur sera nommé _default_
 
 ```
-sudo -u opendkim opendkim-genkey -b 1024 -D /etc/dkimkeys/abriXX.tech -d abriXX.tech -s default
+sudo -u opendkim opendkim-genkey -b 1024 -D /etc/dkimkeys -d abriXX.tech -s default
 ```
 
 
-Dans le dossier _/etc/dkimkeys/abriXX.tech_, vous retrouverez deux fichiers :  
+Dans le dossier _/etc/dkimkeys/_, vous retrouverez deux fichiers :  
 - **default.private** qui est votre clé privée
 - **default.txt** qui est votre clé publique
 
 Il est important de limiter les droits sur la clé privée. Nous avons déjà créé la clé avec l'utilisateur opendkim dédié, rajoutons les droits pour en limiter la lecture, y compris pour root :  
 ```
-chmod 600 /etc/dkimkeys/abriXX.tech/default.private
+chmod 600 /etc/dkimkeys/default.private
 ```
 
 Vérifiez alors les permissions :  
 ```
-ls -la /etc/dkimkeys/abriXX.tech/default.private
+ls -la /etc/dkimkeys/default.private
 
 # La sortie doit ressembler à ceci :  
--rw------- 1 opendkim opendkim 1675 déc.  18 10:00 /etc/dkimkeys/abriXX.tech/default.private
+-rw------- 1 opendkim opendkim 1675 déc.  18 10:00 /etc/dkimkeys/default.private
 ```
 
-Voyons maintenant la clé publique contenue dans le fichier _/etc/dkimkeys/abriXX.tech/default.txt_  
+Voyons maintenant la clé publique contenue dans le fichier _/etc/dkimkeys/default.txt_  
 ```
-cat /etc/dkimkeys/abriXX.tech/default.txt
+cat /etc/dkimkeys/default.txt
 ```
 
 La clé a été disposée dans un format d'enregistrement DNS prêt à l'emploi. Nous allons intégrer ce fichier directement dans notre fichier de zone DNS.  
 ```
 # Copie du fichier de sélecteur "default.txt" vers le dossier de travail de Bind (/etc/bind/)
-cp /etc/dkimkeys/abriXX.tech/default.txt /etc/bind/default.txt
+cp /etc/dkimkeys/default.txt /etc/bind/default.txt
 
 # Ajout du fichier de sélecteur "default.txt" dans le fichier de zone DNS en utilisant une balise "Include" qui permet d'inclure le fichier directement dans le fichier de zone
 echo "\$INCLUDE /etc/bind/default.txt" >> /etc/bind/db.abriXX.tech
@@ -1711,3 +1711,100 @@ Cette commande permet d'observer en temps réel le dialogue SMTP et de vérifier
 
 
 _Consultez [la source](https://www.sites-internet-easy.fr/2026/03/delivrabilite-email-configuration-helo-ehlo-serveur-postfix.html) de cette annexe pour obtenir plus d'informations_  
+
+
+********
+
+### Problèmes fréquemment rencontrés pendant le TP   
+
+**Problème de DNS**   
+L'IPv6 s'active malgré les configurations appliquées avec sysctl -p    
+
+Ajoutez ces lignes dans le fichier `/etc/sysctl.conf` :    
+```
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+net.ipv6.conf.all.autoconf = 0
+net.ipv6.conf.default.autoconf = 0
+```
+- Appliquez les changements immédiatement : `sudo sysctl -p`   
+- Vérifiez que les changements ont bien été pris en compte avec la commande `cat /proc/sys/net/ipv6/conf/all/disable_ipv6`qui doit retourner la valeur `1`.     
+- Redémarrez le service réseau : `systemctl restart networking.service`  
+
+
+
+**Erreur OpenDKIM**   
+Pour afficher les logs étendus, utilisez la commande : `journalctl -u opendkim --no-pager`      
+Dans les logs du service OpenDKIM, la ligne suivante apparaît :      
+```
+/etc/dkimkeys/default.private: key data is not secure: opendkim is in group 121 which has multiple users (e.g. postfix)  
+```
+
+Le problème peut venir de deux choses :  
+- OpenDKIM (généralement exécuté sous l'utilisateur _opendkim_) fait partie du **groupe 121** (qui peut correspondre à opendkim ou un autre groupe comme postfix).    
+- Le fichier _default.private_ est accessible par plusieurs utilisateurs du même groupe, ce qui pose un risque de sécurité (_une clé DKIM privée doit être strictement protégée_).   
+
+**Solution 1 : Changer les permissions du fichier de clé**    
+Vérifiez le groupe propriétaire du fichier :    
+```
+ls -l /etc/dkimkeys/default.private
+```
+Exemple de sortie :  
+```
+-rw-r----- 1 opendkim opendkim 887 Jun 10 10:00 /etc/dkimkeys/default.private
+```
+Si le groupe est opendkim (ou un autre groupe avec plusieurs utilisateurs), modifiez-le.  
+
+**Changez le groupe et les permissions :**  
+```
+sudo chown opendkim:opendkim /etc/dkimkeys/default.private  
+sudo chmod 600 /etc/dkimkeys/default.private  # Seul l'utilisateur opendkim peut lire/écrire    
+``` 
+Vérifiez que OpenDKIM est bien dans le groupe opendkim :   
+```
+id opendkim
+```
+Si ce n'est pas le cas, ajoutez-le : `sudo usermod -aG opendkim opendkim`   
+
+Redémarrez OpenDKIM : `sudo systemctl restart opendkim`   
+
+**Solution 2 : Créer un groupe dédié pour OpenDKIM**   
+Si le groupe opendkim n'existe pas ou est partagé avec d'autres services (comme Postfix) :   
+
+Créez un groupe dédié :  
+```
+sudo groupadd dkim
+sudo usermod -aG dkim opendkim
+```
+
+Modifiez les permissions du fichier de clé :    
+```
+sudo chown opendkim:dkim /etc/dkimkeys/default.private
+sudo chmod 640 /etc/dkimkeys/default.private  # Seul opendkim peut écrire, le groupe dkim peut lire  
+```
+
+Redémarrez OpenDKIM : `sudo systemctl restart opendkim`    
+
+**Solution 3 : Désactiver la vérification de sécurité**    
+Vous pouvez forcer OpenDKIM à ignorer cette vérification en ajoutant dans _/etc/opendkim.conf_ la ligne :  `RequireSafeKeys false`  
+Puis redémarrez OpenDKIM : `sudo systemctl restart opendkim`    
+
+
+**Erreur Dovecot**    
+Le client Thunderbird ne parvient pas à se connecter au serveur : login ou mot de passe incorrect !    
+Dans les logs :     
+```
+mars 31 11:16:40 mail dovecot[7396]: imap-login: Login aborted: Internal login failure (pid=7419 id=1) (internal failure, 1/1 successful auths in 0 secs) (i>
+mars 31 11:16:40 mail dovecot[7396]: auth(superviseur@mail.abriXX.tech,127.0.0.1,sasl:plain)<7//TbE5O7OR/AAAB>: Error: user not found from any userdbs
+mars 31 11:16:40 mail dovecot[7396]: imap(7424): Error: auth-master: login: request [1837760513]: Login auth request failed: Authenticated user not found fr>
+``` 
+Cette erreur signifie que Dovecot a réussi à authentifier l'utilisateur (via passdb), mais ne trouve pas ses informations utilisateur (UID, GID, répertoire mail, etc.) dans les userdbs configurées.    
+
+- Vérifiez que le fichier de configuration _/etc/dovecot/conf.d/dovecot.conf_ est bien complet et ne comporte pas d'erreur.    
+- Vérifiez la présence du fichier _/etc/dovecot/passwd_ contenant le mot de passe de votre utilisateur **superviseur** (sans oublier les `::::::`à la fin de la ligne).    
+- Vérifiez que l'arborescence des dossiers de boite aux lettres existe sous le dossier `/mails/abriXX.tech/superviseur`.  
+- Testez la configuration de Dovecot : `dovecot -n`  
+- Testez le mot de passe de votre superviseur : `doveadm auth test superviseur@abriXX.tech monmotdepasseenclair`   
+
+
