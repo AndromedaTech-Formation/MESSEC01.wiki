@@ -5,7 +5,7 @@
 
 
 ### 👨‍🏫 Présentation  
-Les attaques par rétrogradation (ou _downgrade attack_) consistent à forcer un équipement (serveur, client, ...) à utiliser une version moins sécurisée d'un protocole, souvent laissé fonctionnel pour permettre la rétrocompatibilité.
+Les attaques par rétrogradation (ou _downgrade attack_) consistent à forcer un équipement (serveur, client, ...) à utiliser une version moins sécurisée d'un protocole, souvent laissé fonctionnelle pour permettre la rétrocompatibilité.
 Dans le contexte de **SMTP avec STARTTLS**, cela signifie **forcer une connexion chiffrée à basculer en texte clair**.
 Nous allons voir dans cet exercice qu'un serveur de messagerie avec une configuration permissive mais pourtant sécurisée peut permettre la communication en clair à l'insu de l'utilisateur. Nous observerons également le comportement client <-> serveur, et les limitations techniques de SMTP.
 
