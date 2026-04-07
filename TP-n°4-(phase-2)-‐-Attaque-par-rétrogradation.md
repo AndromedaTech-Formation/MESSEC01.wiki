@@ -69,16 +69,16 @@ Grâce aux informations de l'annexe, effectuez les tâches suivantes :
 swaks --server core.vault-tec.tech --port 25 --ehlo vault-tec.tech
 ```
 
-- envoyez un email à votre [superviseur@abriXX.tech](mailto:superviseur@abriXX.tech) avec l'expéditeur de votre choix, avec chiffrement tls
-- envoyez un email au superviseur d'un autre abri (celui d'un ou une de vos camarades)
-- Observez le comportement du serveur et du client avec Wireshark lorsque vous utilisez TLS et quand vous l'omettez
+- envoyez un email à votre [superviseur@vault-tec.tech](mailto:superviseur@vault-tec.tech) avec l'expéditeur de votre choix, avec chiffrement tls  
+- Si vous êtes sur une plate forme virtuelle commune, envoyez un email au superviseur d'un autre abri (celui d'un ou une de vos camarades)  
+- Observez le comportement du serveur et du client avec Wireshark lorsque vous utilisez TLS et quand vous l'enlevez.  
 
 
 **Validation du TP :**
-Envoyez la capture réseau PCAP d'un email envoyé avec swaks avec les paramètres suivants :  
+Envoyez **la capture réseau PCAP** d'un email envoyé avec swaks avec les paramètres suivants :  
 * expéditeur : [superviseur@abriXX.tech](mailto:superviseur@abriXX.tech)  
 * destinataire :  [superviseur@vault-tec.tech](mailto:superviseur@vault-tec.tech)  
-* sur le serveur de Vault-tec, via le port 587 avec TLS désactivé et contenant un message secret de votre choix  
+* sur le serveur de Vault-tec, via le port de votre choix (25, 587, ...) avec TLS désactivé et contenant un message secret de votre choix  
 
 
 
