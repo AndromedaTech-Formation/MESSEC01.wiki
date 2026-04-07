@@ -73,6 +73,13 @@ swaks --server core.vault-tec.tech --port 25 --ehlo vault-tec.tech
 - Si vous êtes sur une plate forme virtuelle commune, envoyez un email au superviseur d'un autre abri (celui d'un ou une de vos camarades)  
 - Observez le comportement du serveur et du client avec Wireshark lorsque vous utilisez TLS et quand vous l'enlevez.  
 
+**Vers l'infini et au-delà !**   
+Vous vous souvenez de Mailinator que vous avez découvert au TP n°3 ?   
+Crééz une adresse mail sur Mailinator.com et envoyez un mail en utilisant Swaks.   
+Est-ce que cela fonctionne ?   
+Essayez plusieurs options de swaks avec l'envoi de pièce jointe, l'utilisation de tls, ...     
+
+
 
 **Validation du TP :**
 Envoyez **la capture réseau PCAP** d'un email envoyé avec swaks avec les paramètres suivants :  
