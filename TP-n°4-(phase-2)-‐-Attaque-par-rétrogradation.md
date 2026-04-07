@@ -40,7 +40,7 @@ Pour rappel, une **attaque par rétrogradation** (ou _downgrade attack_) est 
 
 ### 🔍 Analyse de capture réseau
 
-Analysez avec Wireshark les captures réseau téléchargeables [ici](https://github.com/AndromedaTech-Formation/MESSEC01/tree/main/Ressources/TP5)
+Analysez avec Wireshark les captures réseau téléchargeables [ici](https://github.com/AndromedaTech-Formation/MESSEC01/tree/main/Ressources/TP4)
 ```
 apt-get update && apt-get install wireshark
 # Choisissez "Oui" à la question qui vous sera posée
