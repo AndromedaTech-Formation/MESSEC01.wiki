@@ -57,7 +57,7 @@ Le protocole **IMAP**, quant-à lui est utilisé pour synchroniser les e-mails
 | root  | toor     | _super-user_                     |
 | user  | resu     | user fait partie du groupe sudo |
 
-**Rappel :** Vous n'avez accès qu'à la VM **abriXX.tech**. Ces identifiants ne fonctionneront pas sur **core.vault-tec.tech**.   
+**Nota :** Vous n'avez pas accès au compte root sur **core.vault-tec.tech**.   
 
 
 **Pour plus de facilité, considérez que toutes les commandes qui suivront seront à exécuter avec les droits root**
@@ -125,13 +125,13 @@ echo 'net.ipv6.conf.default.disable_ipv6 = 1' >> /etc/sysctl.conf
 echo 'net.ipv6.conf.all.autoconf = 0' >> /etc/sysctl.conf
 echo 'net.ipv6.conf.default.autoconf = 0' >> /etc/sysctl.conf
 ```
-Appliquez les nouveaux paramètres : `sysctl -p` 
-
+Appliquez les nouveaux paramètres : `sysctl -p`  
+Et appliquez-les automatiquement au démarrage en activant le service sysctl : `systemctl enable systemd-sysctl`   
  
 
 Vous l'aurez compris, votre serveur aura pour FQDN : **mail.abriXX.tech**  
 
-nous allons forcer toutes les requêtes DNS à passer vers notre service Bind, plutôt que d'être envoyées vers le résolveur DNS de notre réseau (DHCP)  
+Nous allons forcer toutes les requêtes DNS à passer vers notre service Bind, plutôt que d'être envoyées vers le résolveur DNS de notre réseau externe (DHCP)  
 Installez le service **resolvconf** avec la commande `apt-get install resolvconf`  
 Modifiez le fichier _/etc/resolvconf/resolv.conf.d/head_ en rajoutant les lignes suivantes :  
 ```bash
@@ -142,7 +142,7 @@ nameserver 10.20.30.250
 ```
 _On force les requêtes à être résolues par notre service local, et si besoin, vers le serveur DNS de Vault-Tec.tech (10.20.30.250)_  
 
-Pour actualiser la configuration de resolvconf, exécutez la commande suivante : `resolvconf -u`
+Une fois le fichier modifié, actualisez la configuration de resolvconf avec la commande suivante : `resolvconf -u`
 
 
 >[!IMPORTANT]
