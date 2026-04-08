@@ -612,3 +612,8 @@ Element implémente **Olm** et **Megolm** pour le E2EE :
 
 
 
+---
+
+### **Annexes**
+
+[Fin du chiffrement de bout en bout sur Instagram dès le 8 mai 2026](https://www.it-connect.fr/fin-du-chiffrement-de-bout-en-bout-sur-instagram-des-le-8-mai-2026/)
