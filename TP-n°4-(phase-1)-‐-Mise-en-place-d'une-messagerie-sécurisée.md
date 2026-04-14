@@ -1055,11 +1055,15 @@ Vous remarquerez les `::::::` après le mot de passe chiffré. Ces champs sont
 - Créez le fichier `/etc/postfix/virtual` pour définir les alias de messagerie :  
 
 ```
-root superviseur@abriXX.tech
-admin@abriXX.tech superviseur@abriXX.tech
+root                    superviseur@abriXX.tech
+admin@abriXX.tech       superviseur@abriXX.tech
+dmarc-reports@abriXX.tech    superviseur@abriXX.tech
+dmarc-fails@abriXX.tech      superviseur@abriXX.tech
 ```
 Les **alias de messagerie** permettent de rediriger les emails envoyés à une adresse vers une ou plusieurs autres boîtes, **sans créer de compte utilisateur dédié**. Cela permet de simplifier la gestion des adresses et de masquer les adresses réelles  (typiquement, les mails envoyés à l'adresse postmaster@abriXX.tech peuvent être transférés automatiquement à superviseur@abriXX.tech )  
 
+Dans le cas présent, les messages internes destinés à l'utilisateur **root** seront envoyés à **superviseur@abriXX.tech**.   
+Les mails envoyés à **admin@abriXX.tech**, **dmarc-reports@abriXX.tech** et **dmarc-fails@abriXX.tech** seront envoyés également à **superviseur@abriXX.tech**.   
 
 - Appliquer la nouvelle configuration avec la commande :  
 ```
