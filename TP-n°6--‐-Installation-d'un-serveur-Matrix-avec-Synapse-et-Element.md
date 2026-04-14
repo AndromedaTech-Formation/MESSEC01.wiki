@@ -214,6 +214,32 @@ _Lors d'une nouvelle inscription, il faut un mot de passe robuste (1 chiffre, Un
 
 ***
 
+### Installer Docker  
+```
+apt-get update & apt-get install ca-certificates curl -y
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+```
+
+**ajout du sources.list Docker**
+Contenu du fichier _/etc/apt/sources.list.d/docker.sources_ (a créer)  
+```
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+```
+
+**Au final, pour installer Docker :**
+```
+apt-get update && apt-get install docker-ce -y
+```
+
+
+***
+
 ### 🪓 Commandes Docker  
 
 **🐳 Gestion des conteneurs**
