@@ -17,11 +17,18 @@ Mettre en œuvre une MFA et en comprendre les mécanismes
 
 ### 📚 Enoncé
 
+
+_Sur la version 1.1 du lab_    
 Sur votre machine virtuelle, rendez-vous dans le dossier **/var/tpwpmfa**  
 Ensuite, exécutez la commande suivante **en root**  :  
 ```sh
 bash up.sh
 ```
+
+_Sur la version 1.2 du lab_    
+Sur votre machine virtuelle AbriXX.tech, exécutez le script **/var/tp5.launcher.sh** en **root**    
+
+
 Ce script va préparer votre VM pour l'exercice.  
 Il va installer Docker automatiquement, avec des containers contenant un WordPress préconfiguré et un SGBD MySQL. Le temps d'installation dépendra principalement de la vitesse de connexion à Internet.  
 
@@ -68,5 +75,9 @@ Vous pouvez maintenant créer un utilisateur, lui configurer une adresse mail et
 
 ### 🔮 Annexes  
 
+Pour installer Docker, utilisez le script automatique avec la commande :   
+```
+curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
+```
 Pour stopper Docker, utilisez la commande suivante : `docker compose down`  
 Vous pouvez relancer les containers en réexécutant le script `up.sh`  
