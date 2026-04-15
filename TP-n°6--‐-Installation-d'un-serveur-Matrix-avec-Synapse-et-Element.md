@@ -22,21 +22,15 @@ Installer et configurer un serveur Matrix, avec Synapse, et  à travers le clien
 > **🥤 Avant de commencer...**  
 >Faîtes un instantané de votre machine virtuelle (Ctrl+Shift+T)  
 
-#### ⚙️ Installation de Matrix  
-
-Installez **docker** et **docker-compose** s'ils ne sont pas déjà installés
-```
-# Rappel, on imagine que les commandes sont lancées depuis l'utilisateur root ou depuis user avec la commande sudo
-apt-get update
-apt install docker-ce docker-compose-plugin
-systemctl enable docker
-systemctl start docker
-```
-Assurez-vous que Docker et docker-compose sont bien installés :
+#### ⚙️ Installation de Matrix   
+##### Prérequis   
+Assurez-vous que _Docker_ et _docker-compose_ sont bien installés sur votre système :
 ```
 docker --version
 docker compose version
 ```
+Si ce n'est pas le cas, installez Docker (_vous pouvez vous référer [aux annexes](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B06--%E2%80%90-Installation-d'un-serveur-Matrix-avec-Synapse-et-Element#installer-docker)_)  
+
 
 Créez un dossier **matrix-server** qui vous servira de dossier de travail
 ```
@@ -215,28 +209,10 @@ _Lors d'une nouvelle inscription, il faut un mot de passe robuste (1 chiffre, Un
 ***
 
 ### Installer Docker  
+Pour installer Docker, utilisez le script automatique avec la commande :   
 ```
-apt-get update & apt-get install ca-certificates curl -y
-install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
-chmod a+r /etc/apt/keyrings/docker.asc
+curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 ```
-
-**ajout du sources.list Docker**
-Contenu du fichier _/etc/apt/sources.list.d/docker.sources_ (a créer)  
-```
-Types: deb
-URIs: https://download.docker.com/linux/debian
-Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
-Components: stable
-Signed-By: /etc/apt/keyrings/docker.asc
-```
-
-**Au final, pour installer Docker :**
-```
-apt-get update && apt-get install docker-ce -y
-```
-
 
 ***
 
