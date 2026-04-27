@@ -269,10 +269,32 @@ Placez-vous dans le dossier oauth-labs\ et exécutez la commande : `make lab02`
 
 
 
-
-
-
 ***
+
+#### Redirection
+
+Pour effectuer une redirection web, il existe deux méthodes simples :     
+**HTML minimal (redirection via la balise _meta_)**   
+```
+<!DOCTYPE html><meta http-equiv="refresh" content="0; url=https://client-02.oauth.labs/">
+```
+Explications :     
+0 = redirection immédiate (pas de délai).   
+Pas de _head_, _body_ ou autre balise superflue.   
+
+
+**En JavaScript (encore plus court)**     
+```
+<script>location="https://client-02.oauth.labs/"</script>
+```   
+Explications :    
+location="URL" est la syntaxe la plus courte pour une redirection.    
+Aucun DOM n'est chargé, donc c'est quasi instantané.    
+
+**Au final :**     
+Si vous voulez absolument aucune trace (pas même un titre ou un chargement), utilisez la version JavaScript.    
+Si vous préférez une méthode plus compatible (certains navigateurs bloquent les redirections JS), utilisez la version <meta>.    
+
 
 ***
 
