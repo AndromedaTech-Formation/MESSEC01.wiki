@@ -49,16 +49,28 @@ Procédez par étape :
 
 
 
-### Etape 1    
-**Obtenez le code de l'utilisateur**    
+### Exercice n°1    
+**Observez les requêtes et interceptez le code de l'utilisateur**    
 
-Nous allons usurper le compte client (dans notre exemple : toto) que vous venez de créer.     
+Utilisez Burp en mode proxy passif pour analyser les requêtes pendant que vous vous connectez avec votre utilisateur. Vous devriez voir le code échangé.
 Le résultat attendu est sous la forme :      
 ```  
 ?code=[...]        
 exemple :     
 ?code=iUjpsNEDN15rNDvrxB8tdl2uPi38if9aA2n4QeOhabw    
 ```   
+
+
+
+### Exercice n°2
+**Forcer la redirection de l'utilisateur vers un site tier**     
+
+
+    
+**Obtenez le code de l'utilisateur**    
+
+Nous allons usurper le compte client (dans notre exemple : toto) que vous venez de créer.     
+
 
 
 
@@ -135,6 +147,15 @@ burpsuite
 ```    
 sudo /usr/local/BurpSuiteCommunity/uninstall   
 ```   
+
+
+
+******
+
+#### Commandes utiles pour le lab     
+**Relancer le lab**   
+Placez-vous dans le dossier oauth-labs\ et exécutez la commande : `make lab02`    
+
 
 
 
