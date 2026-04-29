@@ -144,7 +144,7 @@ Et votre navigateur a affiché la page de login de client-02.oauth.labs. Vous n'
 
 Vous venez de voler le code de votre victime via une [attaque MITM](https://fr.wikipedia.org/wiki/Attaque_de_l%27homme_du_milieu)    
 
-
+***
 
 ### Exercice n°4  : échange de bons procédés       
 **Echange du code d'authentification contre un jeton d'accès**     
@@ -195,7 +195,7 @@ Reprenez les interceptions avec Burp Suite et observez à nouveau les requêtes.
 [...]client_id=482fa690-.............[...]
 ```
 
-Le _client_secret_ est un peu plus délicat à obtenir. Il existe bien plusieurs techniques, mais cette étape du TP, ce n'est pas le sujet. Je vous le fournis un peu plus bas.     
+Le _client_secret_ est un peu plus délicat à obtenir. Il existe bien plusieurs techniques, mais dans ce TP, ce n'est pas le sujet. Je vous le fournis un peu plus bas.     
 
 Il reste à forger notre requête POST vers le serveur avec tous ces éléments :     
 Résumons, nous avons :     
@@ -249,6 +249,117 @@ X-Xss-Protection: 1; mode=block
 
 Nous avons récupéré le jeton d'accès de notre utilisateur, sans avoir eu besoin de son nom d'utilisateur ou son mot de passe ! Félicitations !    
     
+***
+
+### Exercice n°5  : Les Endpoints       
+**Trouver les endpoints pour savoir ou chercher...**     
+
+Un serveur OAuth (serveur d'autorisation) expose principalement deux endpoints standard : l'**endpoint d'autorisation** (_/authorization_ ou _/authorize_) et l'**endpoint de jeton** (_/token_).   
+
+
+**L'endpoint d'autorisation** _(/authorization)_     
+
+Son rôle est d'inviter l'utilisateur à s'authentifier et à consentir à l'accès aux ressources protégées. Il redirige ensuite vers l'URI de redirection du client avec un code d'autorisation temporaire. C'est ce que nous avons vu lors des trois premiers exercices.    
+Cet endpoint s'utilise pour effectuer une demande de code _Authorization Code_ (le plus courant pour les apps web), via une **requête GET** avec paramètres comme `client_id`, `redirect_uri`, `response_type=code`, `scope`.        
+
+**L'endpoint de jeton** _(/token)_     
+
+Il reçoit le code d'autorisation du client (échange server-to-server) et délivre un jeton d'accès (_access token_), souvent avec un jeton de rafraîchissement (refresh token). C'est ce que nous avons vu à l'exercice 4.        
+Il s'utilise avec une requête POST avec `grant_type=authorization_code`, `code`, `client_id`, `client_secret`, `redirect_uri`. Il peut aussi accepter d'autres _grant types_ comme `client_credentials`.    
+
+Ces endpoints sont définis par la norme OAuth 2.0 ([RFC 6749](https://www.rfc-editor.org/rfc/rfc6749.html)) et peuvent varier légèrement par implémentation (Google, Auth0, etc.), mais les deux principaux sont universels      
+
+**Autres endpoints optionnels**     
+
+- [Endpoint de révocation (`/revoke`)](https://oa.dnc.global/?page=unarticle&id_article=14) : Pour révoquer des jetons (mentionné dans des implémentations avancées).    
+- [Endpoint de validation](https://oa.dnc.global/?page=unarticle&id_article=14) (pour _resource servers_) : Permet de vérifier un jeton d'accès.    
+- [Endpoint de découverte de métadonnées (`/.well-known/oauth-authorization-server`)](https://support.okta.com/help/s/article/difference-between-well-known-openid-configuration-and-oauth-authorization-server?language=en_US) : défini par la norme [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414), il permet aux clients OAuth 2.0 d'obtenir automatiquement les informations nécessaires pour interagir avec un serveur d'autorisation, sans avoir besoin de les configurer manuellement.   
+
+**Petite différence entre OpenID et OAuth 2.0**     
+L'endpoint `/.well-known/oauth-authorization-server` est spécifique à OAuth 2.0 pur, tandis que `/.well-known/openid-configuration` est utilisé par OpenID Connect (qui ajoute une couche d'authentification à OAuth 2.0). Les deux endpoints exposent des métadonnées similaires, mais le premier est destiné aux clients OAuth 2.0 qui ne nécessitent pas d'assertions d'identité.      
+
+Dans cet exercice, nous allons tester les endpoints les plus courants afin d'obtenir des informations. Nous allons donc tester :   
+```
+GET /oauth/.well-known/openid-configuration HTTP/2
+GET /v1/.well-known/openid-configuration HTTP/2
+GET /.well-known/oauth-authorization-server HTTP/2
+GET /oauth/config HTTP/2
+GET /config HTTP/2
+GET /.env HTTP/2
+GET /debug HTTP/2
+GET /admin/config HTTP/2
+GET /oauth/config HTTP/2
+```
+
+
+L'un de ces endpoints vous répondra ceci :     
+```
+HTTP/2 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 29 Apr 2026 14:01:30 GMT
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=63072000
+Vary: Accept-Encoding
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Xss-Protection: 1; mode=block
+
+{
+  "issuer":"https://server-02.oauth.labs"/,
+  "authorization_endpoint":"https://server-02.oauth.labs/oauth/authorize",
+  "token_endpoint":"https://server-02.oauth.labs/oauth/token",
+  "jwks_uri":"https://server-02.oauth.labs/.well-known/jwks.json",
+  "registration_endpoint":"https://server-02.oauth.labs/oauth/register",
+  "scopes_supported":[
+     "read:profile"
+     ],
+  "response_types_supported":[
+     "code"
+     ],
+  "grant_types_supported":[
+     "refresh_token","authorization_code"
+     ],
+  "token_endpoint_auth_methods_supported":[
+     "client_secret_basic",
+     "client_secret_post"
+     ],
+  "revocation_endpoint":"https://server-02.oauth.labs/oauth/revoke",
+  "revocation_endpoint_auth_methods_supported":[
+     "client_secret_basic","client_secret_post"
+     ],
+  "code_challenge_methods_supported":[
+     "plain",
+     "S256"
+     ]
+}
+```
+
+Nous obtenons un nouveau endpoint à tester : `/.well-known/jwks.json`    
+
+Il vous permettra d'obtenir la clé publique du serveur     
+
+```
+HTTP/2 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Wed, 29 Apr 2026 19:34:25 GMT
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=63072000
+Vary: Accept-Encoding
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Xss-Protection: 1; mode=block
+
+{"keys":[{"alg":"RS256","e":"AQAB","kid":"01924316-6800-4804-8332-a0730422e016","kty":"RSA","n":"3MpkV_Ve9DqZiU-ODQqs_HgPWM2zAbNg_LP4MRScGkRVhDffEKYDLC3jbEDrG_OiPcO1oe5I2o7u_RVAMVBdK7MGnS41L0JE5jrzBrbX0NhN361nKuNUshKvrh8_yE7kOiSGVs695CwX0aM9NDGYRLusVMTkZ85d8W9QrRVPfk9yBTZ9w2XUmGQR9GroIN9ZBNMpJ-NI2iR8EH2ZXYNUXaOLNCIbHgNM4Yfm8eU_KGvqowbpM839EdT6GCr1qffeJ1Q_eM2yy1hxnwkcTj3x9pNohOHKSdH_zT2IuvMl9Vdu-MyiSxb7idO6JxmKybwgS39T3NDUWYEC-P8-vDHugQ","use":"sig"}]}
+```
+
+Vous pouvez utiliser des sites comme [JWT.io](https://jwt.io) pour décoder votre token JWT en utilisant la clé publique fraîchement récupérée.     
+
+**encoded token :**     
+```
+eyJhbGciOiJSUzI1NiIsImtpZCI6IjAxOTI0MzE2LTY4MDAtNDgwNC04MzMyLWEwNzMwNDIyZTAxNiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOlsiNDgyZmE2OTAtNmU5Yy00ODkxLWIyN2YtMzgzNGRjM2QxN2VkIl0sImNsaWVudF9pZCI6IjQ4MmZhNjkwLTZlOWMtNDg5MS1iMjdmLTM4MzRkYzNkMTdlZCIsImV4cCI6MTc3NzQ3MTU0MywiaWF0IjoxNzc3NDY3OTQzLCJpc3MiOiJodHRwczovL3NlcnZlci0wMi5vYXV0aC5sYWJzIiwianRpIjoiODE4ZTMwNjItZjM2MC00ZmYzLWFkZDUtMjMyMmU2MWIwZGE5IiwibmJmIjoxNzc3NDY3OTQzLCJzY29wZSI6InJlYWQ6cHJvZmlsZSIsInN1YiI6ImMzNjg2Mzk0LThjZGEtNDczOS1iNjE1LThlYmEwM2MxYWM0MiJ9.pP1C9uJQBpOfEowg4kHKiVQhlm6xHvQKUXHh4i3_2S5rAPZ-JWDuqFAoknFrXTC7piary5WPQPmX3FUSbuvi_rrOZNU2Pxa1olaYF4w2wdgo366jpsh5o6Rt7FmYjyuVB_XvwOAeHtDBPCUSJMXGosK6Fs_JZSGEnxWjybSJ7HmyvEa4cB9xl49-2lS2o29Q3SHvxQ3TSv7TXh36_wOrAxLqREMmIgpIBZh4yhiUwfJmHyj5fOgvihnCzzFkJNpj2bbx2mfeTcubNltAXqYDDjJZjxzm06glgIrZFd3XpSG-auOjBBkH4Nm-M8o2-9oWlMdYsu0vYLZtphll6WoLzg
+```
 
 
 
@@ -272,32 +383,34 @@ Nous avons récupéré le jeton d'accès de notre utilisateur, sans avoir eu bes
 **- A quoi correspond ce code dans les échanges ? A quoi sert-il ?**      
 **- A quel moment le code est échangé entre le serveur et le client ?** _(première requête ? avant authentification ? après authentification ? ...)_     
 
-**EXERCICE N°2
+**EXERCICE N°2**     
 **- A quoi peut bien servir l'élément de redirection _redirect_uri_ dans la requête GET ?** (_redirect_uri=https%3A%2F%2Fclient-02.oauth.labs%2Fcallback_)      
-**- A quoi correspond _response_type=code_ ?    
+**- A quoi correspond :** _response_type=code_     
 
-**EXERCICE N°3**    
-**- Savez-vous combien de temps un code reste valide par défaut ? Attention, je ne parle pas d'un jeton, mais d'abord du code ...    
+**EXERCICE N°3**      
+**- Savez-vous combien de temps un code reste valide par défaut ?** Attention, je ne parle pas d'un jeton, mais d'abord du code ...    
+
+**EXERCICE N°4**     
+**- A quoi correspond :** token_type":"Bearer    
+
+**EXERCICE N°5**      
+**- A quoi correspond :** "scopes_supported":["read:profile"],
 
 
-**EXERCICE N°4**
-
-
-
-
-
+***
 
 
 Pour approfondir le sujet :     
-- https://learn.microsoft.com/fr-fr/entra/identity-platform/v2-oauth2-auth-code-flow
-- https://docs.verify.ibm.com/verify/v2.0-fr/docs/oauth-20-client-registration     
-- https://danielassani.com/courses/maitriser-lauthentification-et-lautorisation-pour-les-applications-web-modernes/lessons/maitriser-lauthentification-et-lautorisation-pour-les-applications-web-modernes-comprendre-oauth-20-et-ses-flux
+- https://learn.microsoft.com/fr-fr/entra/identity-platform/v2-oauth2-auth-code-flow     
+- https://docs.verify.ibm.com/verify/v2.0-fr/docs/oauth-20-client-registration          
+- https://danielassani.com/courses/maitriser-lauthentification-et-lautorisation-pour-les-applications-web-modernes/lessons/maitriser-lauthentification-et-lautorisation-pour-les-applications-web-modernes-comprendre-oauth-20-et-ses-flux    
+- https://www.ibm.com/fr-fr/think/topics/oauth    
+- https://www.vaadata.com/blog/fr/oauth-2-0-principes-fonctionnement-et-vulnerabilites/     
+- https://developers.google.com/identity/protocols/oauth2/web-server?hl=fr     
+- https://www.kern-it.be/fr/definitions/oauth/    
 
 
-
-
-
-** 
+*** 
 
 
 ### 🔮 Annexes 
