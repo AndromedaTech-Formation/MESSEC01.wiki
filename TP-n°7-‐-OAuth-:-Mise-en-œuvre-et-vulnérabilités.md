@@ -1,7 +1,7 @@
-![banner](https://i.ibb.co/DPgFW2mD/banner2.png)
+![banner](https://i.ibb.co/DPgFW2mD/banner2.png)      
 
-# 🖥️ Exercice n°7 : OAuth : Mise en œuvre et vulnérabilités
-
+# <img src="https://www.oauth.com/wp-content/themes/oauthdotcom/images/oauth_logo@2x.png" alt="oauth" width="60" height="50"> Exercice n°7 : OAuth : Mise en œuvre et vulnérabilités     
+   
 *****
 
 
@@ -23,22 +23,29 @@ Découvrir les vulnérabilités courantes d'un serveur d'authentification OAuth
 >Avant de commencer, faîtes un instantané de votre machine virtuelle (Ctrl+Shift+T)  
 >Pour ne pas vous perdre, nommez-le "**TP7 Début**"
 
-Téléchargez le script de mise en route du Lab TP n°7 disponible ici et exécutez le sur votre VM.    
-Cela va télécharger un lab Docker pour utiliser un serveur OAuth + un client.
 
-Pour le rendre exécutable (en root) :   
+Exécutez le script _tp7.launcher.sh_ situé dans _/var/_ pour mettre en place le lab.  
+Cela va télécharger et configurer un serveur OAuth + un client.
 ```   
-chmod +x tp7.sh   
+cd /var/
+sudo bash tp7.launcher.sh   
 ```    
+N'oubliez pas de conserver les valeurs de **client_id** et **client_secret**.    
+Si besoin, vous retrouverez ces éléments dans le fichier _/var/tp7-idsecret_    
+
 
 Vous aurez également besoin d'utiliser l'outil **Burp Suite _Community edition_** [disponible ici](https://portswigger.net/burp/releases/professional-community-2026-3-3?requestededition=community&requestedplatform=)     
 Vous pouvez suivre les étapes d'installation en suivant ce lien : [console-linux.com](https://fr.console-linux.com/?p=12232)     
-Ou suivre les informations données dans les annexes du TP
+ou suivre les informations données dans [les annexes du TP](https://github.com/AndromedaTech-Formation/MESSEC01/wiki/TP-n%C2%B07-%E2%80%90-OAuth-:-Mise-en-%C5%93uvre-et-vuln%C3%A9rabilit%C3%A9s#-annexes).   
 
+#### Pendant l'installation     
+Rendez-vous sur le site [oauth.com](https://www.oauth.com/playground/) pour accéder au playground accessible au public. Vous allez pouvoir vous entrainer à interpréter les échanges de jetons et de code d'accès. Celui qui nous intéresse pour cet exercice est le **flow _Authorization Code_**.   
+Suivez les différentes étapes pour en analyser les échanges.     
 
+****
 
 Votre objectif principal est d'exploiter la vulnérabilité **_Open Redirect_** du serveur d'authentification OAuth. .   
-Vous utiliserez Burp (ou n'importe quel outil de votre choix) pour analyser les requêtes échangées entre votre client et le serveur d'authentification et modifier le comportement du serveur grâce à vos requêtes personnalisées.         
+Vous utiliserez Burp (ou n'importe quel autre outil de votre choix) pour analyser les requêtes échangées entre votre client et le serveur d'authentification et modifier le comportement du serveur grâce à vos requêtes personnalisées.         
 
 Procédez par étape :     
 - Rendez-vous sur [https://client-02.oauth.labs](https://client-02.oauth.labs)     
@@ -195,18 +202,18 @@ Reprenez les interceptions avec Burp Suite et observez à nouveau les requêtes.
 [...]client_id=482fa690-.............[...]
 ```
 
-Le _client_secret_ est un peu plus délicat à obtenir. Il existe bien plusieurs techniques, mais dans ce TP, ce n'est pas le sujet. Je vous le fournis un peu plus bas.     
+Le _client_secret_ est un peu plus délicat à obtenir. Il existe bien plusieurs techniques, mais dans ce TP, ce n'est pas le sujet. C'est pour cela qu'il vous est fourni dès l'exécution du script d'installation (il est aussi sauvegardé dans le fichier _/var/tp7-idsecret_).     
 
 Il reste à forger notre requête POST vers le serveur avec tous ces éléments :     
 Résumons, nous avons :     
 - **le endpoint :** `/oauth/token`         
 - **le code d'autorisation :** `code=XXXXxxXXxxXXxX[...]`     
-- **le client_secret :** `YXzPhAGBTFOH7uiUA1J288VZAUHa7HTn`     
-- **le client_id :** `482fa690-6e9c-4891-b27f-[...]`      
+- **le client_secret :** `YX[...]GBTFOH7uiUA1J[...]a7HTn`     
+- **le client_id :** `4[...]690-6e9c-4891-b27f-[...]`      
 - **le redirect_uri :** `https%3A%2F%2Fclient-02.oauth.labs%2Fcallback`      _(par défaut)_     
 
 Inspirez-vous d'une requête légitime interceptée avec Burp lorsque vous vous authentifiez sur le serveur, afin de l'adapter à vos besoins.    
-Vous constaterez que la demande contient le paramètre **Authorization: Basic** suivi d'un contenu encodé en Base64. Il s'agit simplement du _client_id_ séparé du _client_secret_ par **:**.            
+Vous constaterez que la demande contient le paramètre **Authorization: Basic** suivi d'un contenu encodé en Base64. Il s'agit simplement du _client_id_ séparé du _client_secret_ par deux points "**:**" .               
 --> Authorization: Basic **client_id**:**client_secret**       
 
 Ce qui donne :    
