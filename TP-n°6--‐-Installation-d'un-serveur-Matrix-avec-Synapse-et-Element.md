@@ -218,231 +218,41 @@ curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 
 ### 🪓 Commandes Docker  
 
-**🐳 Gestion des conteneurs**
+Catégorie | Action | Commande
+-- | -- | --
+🐳 Gestion des conteneurs | Voir les conteneurs en cours | docker ps
+  | Voir tous les conteneurs | docker ps -a
+  | Lancer un conteneur | docker run nginx
+  | Lancer en arrière-plan | docker run -d nginx
+  | Nommer un conteneur | docker run -d --name mon-nginx nginx
+  | Arrêter un conteneur | docker stop nom_conteneur
+  | Démarrer un conteneur | docker start nom_conteneur
+  | Redémarrer un conteneur | docker restart nom_conteneur
+  | Supprimer un conteneur | docker rm nom_conteneur
+  | Forcer la suppression | docker rm -f nom_conteneur
+🖥️ Accès conteneur | Ouvrir un shell (bash) | docker exec -it nom_conteneur bash
+  | Ouvrir un shell (sh) | docker exec -it nom_conteneur sh
+📜 Logs | Voir les logs | docker logs nom_conteneur
+  | Logs en temps réel | docker logs -f nom_conteneur
+📦 Images | Lister les images | docker images
+  | Télécharger une image | docker pull nginx
+  | Supprimer une image | docker rmi nginx
+💾 Volumes | Lister les volumes | docker volume ls
+  | Créer un volume | docker volume create mon_volume
+  | Supprimer un volume | docker volume rm mon_volume
+🌐 Réseaux | Lister les réseaux | docker network ls
+  | Créer un réseau | docker network create mon_reseau
+📊 Infos système | Infos Docker | docker info
+  | Utilisation disque | docker system df
+🧹 Nettoyage | Supprimer conteneurs arrêtés | docker container prune
+  | Supprimer images inutilisées | docker image prune
+  | Nettoyage complet | docker system prune
+⚙️ Docker Compose | Lancer les services | docker compose up -d
+  | Arrêter les services | docker compose down
+  | Lister les conteneurs | docker compose ps
+  | Voir les logs | docker compose logs -f
+  | Redémarrer un service | docker compose restart
 
-**Voir les conteneurs en cours**
-
-```bash
-docker ps
-```
-
-**Voir tous les conteneurs (même arrêtés)**
-
-```bash
-docker ps -a
-```
-
-**Lancer un conteneur**
-
-```bash
-docker run nginx
-```
-
-**Lancer un conteneur en arrière‑plan**
-
-```bash
-docker run -d nginx
-```
-
-**Donner un nom au conteneur**
-
-```bash
-docker run -d --name mon-nginx nginx
-```
-
-**Arrêter un conteneur**
-
-```bash
-docker stop nom_conteneur
-```
-
-**Démarrer un conteneur arrêté**
-
-```bash
-docker start nom_conteneur
-```
-
-**Redémarrer**
-
-```bash
-docker restart nom_conteneur
-```
-
-**Supprimer un conteneur**
-
-```bash
-docker rm nom_conteneur
-```
-
-**Supprimer un conteneur en cours d'exécution**
-
-```bash
-docker rm -f nom_conteneur
-```
-
----
-
-**🖥️ Accéder à un conteneur**
-
-**Ouvrir un shell**
-
-```bash
-docker exec -it nom_conteneur bash
-```
-
-ou
-
-```bash
-docker exec -it nom_conteneur sh
-```
-
----
-
-**📜 Logs**
-
-**Voir les logs**
-
-```bash
-docker logs nom_conteneur
-```
-
-**Logs en temps réel**
-
-```bash
-docker logs -f nom_conteneur
-```
-
----
-
-**📦 Images**
-
-**Voir les images**
-
-```bash
-docker images
-```
-
-**Télécharger une image**
-
-```bash
-docker pull nginx
-```
-
-**Supprimer une image**
-
-```bash
-docker rmi nginx
-```
-
----
-
-**💾 Volumes**
-
-**Voir les volumes**
-
-```bash
-docker volume ls
-```
-
-**Créer un volume**
-
-```bash
-docker volume create mon_volume
-```
-
-**Supprimer un volume**
-
-```bash
-docker volume rm mon_volume
-```
-
----
-
-**🌐 Réseaux**
-
-**Voir les réseaux**
-
-```bash
-docker network ls
-```
-
-**Créer un réseau**
-
-```bash
-docker network create mon_reseau
-```
-
----
-
-**📊 Infos système**
-
-**Infos Docker**
-
-```bash
-docker info
-```
-
-**Utilisation disque**
-
-```bash
-docker system df
-```
-
----
-
-**🧹 Nettoyage**
-
-**Supprimer conteneurs arrêtés**
-
-```bash
-docker container prune
-```
-
-**Supprimer images inutilisées**
-
-```bash
-docker image prune
-```
-
-**Nettoyage complet**
-
-```bash
-docker system prune
-```
-
----
-
-**⚙️ Docker Compose**
-
-**Lancer les services**
-
-```bash
-docker compose up -d
-```
-
-**Arrêter les services**
-
-```bash
-docker compose down
-```
-
-**Voir les conteneurs**
-
-```bash
-docker compose ps
-```
-
-**Voir les logs**
-
-```bash
-docker compose logs -f
-```
-
-**Redémarrer un service**
-
-```bash
-docker compose restart
-```
 
 ---
 
