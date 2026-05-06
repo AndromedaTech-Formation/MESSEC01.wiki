@@ -18,23 +18,18 @@ Mettre en œuvre une MFA et en comprendre les mécanismes
 ### 📚 Enoncé
 
 
-_Sur la version 1.1 du lab_    
-Sur votre machine virtuelle, rendez-vous dans le dossier **/var/tpwpmfa**  
-Ensuite, exécutez la commande suivante **en root**  :  
+Sur votre machine virtuelle AbriXX.tech, exécutez le script **/var/tp5.launcher.sh** en **root** 
 ```sh
-bash up.sh
-```
-
-_Sur la version 1.2 du lab_    
-Sur votre machine virtuelle AbriXX.tech, exécutez le script **/var/tp5.launcher.sh** en **root**    
-
+cd /var/
+sudo bash tp5.launcher.sh
+```  
 
 Ce script va préparer votre VM pour l'exercice.  
-Il va installer Docker automatiquement, avec des containers contenant un WordPress préconfiguré et un SGBD MySQL. Le temps d'installation dépendra principalement de la vitesse de connexion à Internet.  
+Il va installer Docker automatiquement, avec des containers contenant un WordPress préconfiguré et un SGBD MySQL. Le temps d'installation dépendra principalement de la vitesse de votre connexion à Internet.  
 
-Une fois que le script sera arrivé au bout de ses actions, vous pourrez ouvrir votre navigateur pour vous rendre sur votre site à configurer (un message vous signalera que l'installation est terminée)  
-
-**🪛 Configurez alors votre site :**  
+Une fois que le script sera arrivé au bout de ses actions, vous pourrez ouvrir votre navigateur pour vous rendre sur votre site à configurer (un message vous signalera que l'installation est terminée).  
+     
+**🪛 Configurez alors votre site (_http://localhost:1337_) :**  
 - Choisissez la langue **"Français"**  
 - Choisissez un **titre**  
 - Choisissez un **identifiant**  
@@ -80,4 +75,55 @@ Pour installer Docker, utilisez le script automatique avec la commande :
 curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 ```
 Pour stopper Docker, utilisez la commande suivante : `docker compose down`  
-Vous pouvez relancer les containers en réexécutant le script `up.sh`  
+Vous pouvez relancer les containers en réexécutant le script `tp5.launcher.sh`  
+
+### 🪓 Commandes Docker    
+
+Catégorie | Action | Commande
+-- | -- | --
+🐳 Gestion des conteneurs | Voir les conteneurs en cours | docker ps
+  | Voir tous les conteneurs | docker ps -a
+  | Lancer un conteneur | docker run nginx
+  | Lancer en arrière-plan | docker run -d nginx
+  | Nommer un conteneur | docker run -d --name mon-nginx nginx
+  | Arrêter un conteneur | docker stop nom_conteneur
+  | Démarrer un conteneur | docker start nom_conteneur
+  | Redémarrer un conteneur | docker restart nom_conteneur
+  | Supprimer un conteneur | docker rm nom_conteneur
+  | Forcer la suppression | docker rm -f nom_conteneur
+🖥️ Accès conteneur | Ouvrir un shell (bash) | docker exec -it nom_conteneur bash
+  | Ouvrir un shell (sh) | docker exec -it nom_conteneur sh
+📜 Logs | Voir les logs | docker logs nom_conteneur
+  | Logs en temps réel | docker logs -f nom_conteneur
+📦 Images | Lister les images | docker images
+  | Télécharger une image | docker pull nginx
+  | Supprimer une image | docker rmi nginx
+💾 Volumes | Lister les volumes | docker volume ls
+  | Créer un volume | docker volume create mon_volume
+  | Supprimer un volume | docker volume rm mon_volume
+🌐 Réseaux | Lister les réseaux | docker network ls
+  | Créer un réseau | docker network create mon_reseau
+📊 Infos système | Infos Docker | docker info
+  | Utilisation disque | docker system df
+🧹 Nettoyage | Supprimer conteneurs arrêtés | docker container prune
+  | Supprimer images inutilisées | docker image prune
+  | Nettoyage complet | docker system prune
+⚙️ Docker Compose | Lancer les services | docker compose up -d
+  | Arrêter les services | docker compose down
+  | Lister les conteneurs | docker compose ps
+  | Voir les logs | docker compose logs -f
+  | Redémarrer un service | docker compose restart
+
+
+✅ **Commandes que tu utiliseras le plus souvent (90% du temps)** :
+
+```bash
+docker ps
+docker logs -f container
+docker exec -it container bash
+docker restart container
+docker compose up -d
+docker compose down
+docker compose logs -f
+```
+
